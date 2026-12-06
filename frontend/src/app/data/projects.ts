@@ -21,16 +21,6 @@ export type Work = {
 
 export const works: Work[] = [
   {
-    title: "Homze and Trueline",
-    kind: "Salesforce Developer, plus a public rebuild",
-    years: "2025 – 2026",
-    line: "Built the Salesforce system a home renovation company runs on, then rebuilt it as Trueline so anyone can try it.",
-    image: "/images/trueline/documents.webp",
-    imageFit: "cover",
-    gradient: ["#f4e7a1", "#f2b8c6", "#c9d39a"],
-    href: "/projects/trueline",
-  },
-  {
     title: "Los Angeles Clippers",
     kind: "IT Team Member",
     years: "2025 – Now",
@@ -39,6 +29,16 @@ export const works: Work[] = [
     imageFit: "contain",
     gradient: ["#cfe0f5", "#f3f4f7", "#f5c9cf"],
     href: "/projects/clippers",
+  },
+  {
+    title: "Homze and Trueline",
+    kind: "Salesforce Developer, plus a public rebuild",
+    years: "2025 – 2026",
+    line: "Built the Salesforce system a home renovation company runs on, then rebuilt it as Trueline so anyone can try it.",
+    image: "/images/trueline/documents.webp",
+    imageFit: "cover",
+    gradient: ["#f4e7a1", "#f2b8c6", "#c9d39a"],
+    href: "/projects/trueline",
   },
   {
     title: "Danny Le Realty",
@@ -55,7 +55,7 @@ export const works: Work[] = [
     kind: "Brand, campaign, photo and video",
     years: "2023 – 2026",
     line: "Shinsei Line, Menacity Clothing and my photography live on my second site.",
-    image: "/images/shinsei_cover.webp",
+    image: "/images/shinsei_static_portrait.webp",
     imageFit: "cover",
     gradient: ["#e9ece0", "#c9d39a", "#8a9560"],
     href: "https://nathan-le-portfolio-v2.vercel.app",
