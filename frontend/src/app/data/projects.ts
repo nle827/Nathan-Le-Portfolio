@@ -38,7 +38,7 @@ export const works: Work[] = [
     line: "Built the Salesforce system a home renovation company runs on, then rebuilt it as Trueline so anyone can try it.",
     image: "/images/trueline/documents.webp",
     imageFit: "cover",
-    gradient: ["#f4e7a1", "#f2b8c6", "#c9d39a"],
+    gradient: ["#f4e7a1", "#f2b8c6", "#b9d3c4"],
     href: "/projects/trueline",
   },
   {
@@ -59,7 +59,7 @@ export const works: Work[] = [
     image: "/images/shinsei_static_portrait.webp",
     imageFit: "cover",
     imagePosition: "50% 0%",
-    gradient: ["#e9ece0", "#c9d39a", "#8a9560"],
+    gradient: ["#e6efe9", "#b9d3c4", "#5f8f77"],
     href: "https://nathan-le-portfolio-v2.vercel.app",
     external: true,
   },

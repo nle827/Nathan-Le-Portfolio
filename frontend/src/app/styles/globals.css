@@ -6,16 +6,16 @@
   --ink: #1d1d1f;
   --ink-2: #6e6e73;
   --hairline: #d2d2d7;
-  --olive: #5b6a2c;
-  --olive-hover: #4a5723;
-  --olive-tint: #eef0e3;
-  --olive-on-dark: #b9c77f;
+  --olive: #1f4d3a;
+  --olive-hover: #173d2e;
+  --olive-tint: #e4eee8;
+  --olive-on-dark: #8fc4a8;
 
   /* kept for older pages that still reference the scale */
-  --olive-500: #7d8a44;
-  --olive-600: #5b6a2c;
-  --olive-700: #4a5723;
-  --olive-800: #3b451c;
+  --olive-500: #2f6b52;
+  --olive-600: #1f4d3a;
+  --olive-700: #173d2e;
+  --olive-800: #102d22;
 }
 
 html {

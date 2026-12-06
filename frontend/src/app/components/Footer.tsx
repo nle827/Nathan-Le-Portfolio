@@ -3,9 +3,9 @@ import { links } from "../data/projects";
 const Footer = () => {
   return (
     <footer className="w-full bg-[var(--surface)] border-t border-black/[0.06]">
-      <div className="max-w-[980px] mx-auto px-5 py-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between text-[12px] text-[var(--ink-2)]">
+      <div className="max-w-[980px] mx-auto px-5 py-8 flex flex-col items-center text-center sm:text-left sm:flex-row gap-4 sm:justify-between text-[12px] text-[var(--ink-2)]">
         <span>© {new Date().getFullYear()} Nathan Le. Designed and built by me.</span>
-        <ul className="flex flex-wrap gap-6">
+        <ul className="flex flex-wrap justify-center gap-6">
           <li>
             <a href={`mailto:${links.email}`} className="hover:text-[var(--ink)]">Email</a>
           </li>

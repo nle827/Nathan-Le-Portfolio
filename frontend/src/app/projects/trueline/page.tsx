@@ -65,7 +65,7 @@ export default function TruelinePage() {
           </div>
         </div>
         <div className="max-w-[1080px] mx-auto px-5 pt-14 pb-16 sm:pb-24">
-          <div className="rounded-[32px] p-5 sm:p-10 bg-[radial-gradient(120%_90%_at_10%_0%,#f4e7a1_0%,transparent_60%),radial-gradient(110%_90%_at_100%_100%,#f2b8c6_0%,transparent_60%),linear-gradient(135deg,#e9ecd8,#c9d39a)]">
+          <div className="rounded-[32px] p-5 sm:p-10 bg-[radial-gradient(120%_90%_at_10%_0%,#f4e7a1_0%,transparent_60%),radial-gradient(110%_90%_at_100%_100%,#f2b8c6_0%,transparent_60%),linear-gradient(135deg,#e6efe9,#b9d3c4)]">
           <div className="rounded-[20px] overflow-hidden shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)]">
           <Image
             src="/images/trueline/documents.webp"
