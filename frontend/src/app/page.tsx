@@ -23,7 +23,7 @@ export default function HomePage() {
             <div>
               <h1 className="display text-[40px] sm:text-[56px]">Nathan Le</h1>
               <p className="mt-2 text-[20px] sm:text-[22px] leading-snug text-[var(--ink-2)] max-w-[620px]">
-                Software developer in Los Angeles. I build the Salesforce and web apps that businesses run on.
+                Software developer in Los Angeles. I build and design the systems that businesses run on.
               </p>
             </div>
           </div>
