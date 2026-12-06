@@ -9,7 +9,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Salesforce", items: ["Apex", "Lightning Web Components", "SOQL", "Flow", "Experience Cloud"] },
   { group: "Front end", items: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
   { group: "Back end and data", items: ["Node.js", "Express", "Python", "SQL", "GraphQL"] },
-  { group: "E-commerce", items: ["Shopify", "Liquid", "GA4", "Hotjar"] },
+  { group: "E-commerce", items: ["Shopify", "WordPress", "Liquid", "GA4", "Hotjar"] },
   { group: "Testing and tools", items: ["Playwright", "Vitest", "pytest", "Git", "Figma", "Claude"] },
   { group: "IT and hardware", items: ["POS systems", "Network switches", "Entry and ticketing", "Apple devices"] },
 ];
