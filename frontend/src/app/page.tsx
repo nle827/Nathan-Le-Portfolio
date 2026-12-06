@@ -17,7 +17,7 @@ export default function HomePage() {
                 fill
                 priority
                 sizes="112px"
-                className="object-cover object-[50%_30%] focus-in"
+                className="object-cover object-center focus-in"
               />
             </div>
             <div>
