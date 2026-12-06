@@ -47,6 +47,7 @@ export default function WorkList({ works }: { works: Work[] }) {
                   fill
                   sizes="64px"
                   className={w.imageFit === "cover" ? "object-cover" : "object-contain p-2"}
+                  style={w.imagePosition ? { objectPosition: w.imagePosition } : undefined}
                 />
               </span>
 
@@ -94,6 +95,7 @@ export default function WorkList({ works }: { works: Work[] }) {
                     sizes="560px"
                     priority={i === 0}
                     className={w.imageFit === "cover" ? "object-cover" : "object-contain drop-shadow-[0_12px_30px_rgba(0,0,0,0.25)]"}
+                  style={w.imagePosition ? { objectPosition: w.imagePosition } : undefined}
                   />
                 </div>
               </div>

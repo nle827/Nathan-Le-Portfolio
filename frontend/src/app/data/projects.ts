@@ -14,6 +14,7 @@ export type Work = {
   line: string;
   image: string;
   imageFit: "cover" | "contain";
+  imagePosition?: string;
   gradient: [string, string, string];
   href: string;
   external?: boolean;
@@ -57,6 +58,7 @@ export const works: Work[] = [
     line: "Shinsei Line, Menacity Clothing and my photography live on my second site.",
     image: "/images/shinsei_static_portrait.webp",
     imageFit: "cover",
+    imagePosition: "50% 22%",
     gradient: ["#e9ece0", "#c9d39a", "#8a9560"],
     href: "https://nathan-le-portfolio-v2.vercel.app",
     external: true,
