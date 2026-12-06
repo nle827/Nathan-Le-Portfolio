@@ -43,28 +43,30 @@ const principles = [
 export default function TruelinePage() {
   return (
     <main className="pt-12">
-      <section className="bg-black text-white">
+      <section className="bg-white">
         <div className="max-w-[980px] mx-auto px-5 pt-14 sm:pt-20 text-center">
           <div className="text-left">
-            <Link href="/#work" className="text-[15px] text-[var(--olive-on-dark)] hover:underline">
+            <Link href="/#work" className="text-[15px] text-[var(--olive)] hover:underline">
               All work
             </Link>
           </div>
-          <p className="display mt-10 text-[28px] text-[var(--olive-on-dark)]">Homze and Trueline</p>
+          <p className="display mt-10 text-[28px] text-[var(--olive)]">Homze and Trueline</p>
           <h1 className="display mt-3 text-[44px] sm:text-[72px]">Four apps became one.</h1>
-          <p className="mt-6 text-[19px] sm:text-[21px] leading-snug text-white/70 max-w-[720px] mx-auto">
+          <p className="mt-6 text-[19px] sm:text-[21px] leading-snug text-[var(--ink-2)] max-w-[720px] mx-auto">
             A home renovation company ran every job across four apps. We folded them into one, inside the CRM it already used. Then I rebuilt the core idea from scratch so anyone can try it.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <a href={links.trueDemo} target="_blank" rel="noopener noreferrer" className="btn btn-olive">
               Open the live demo
             </a>
-            <a href={links.trueSource} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+            <a href={links.trueSource} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               View the source
             </a>
           </div>
         </div>
-        <div className="max-w-[1080px] mx-auto px-5 pt-6 pb-10">
+        <div className="max-w-[1080px] mx-auto px-5 pt-14 pb-16 sm:pb-24">
+          <div className="rounded-[32px] p-5 sm:p-10 bg-[radial-gradient(120%_90%_at_10%_0%,#f4e7a1_0%,transparent_60%),radial-gradient(110%_90%_at_100%_100%,#f2b8c6_0%,transparent_60%),linear-gradient(135deg,#e9ecd8,#c9d39a)]">
+          <div className="rounded-[20px] overflow-hidden shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)]">
           <Image
             src="/images/trueline/documents.webp"
             alt="Trueline's estimate, invoice and paid receipt"
@@ -72,8 +74,10 @@ export default function TruelinePage() {
             height={1021}
             priority
             sizes="(max-width: 1080px) 100vw, 1080px"
-            className="w-full h-auto [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)]"
+            className="w-full h-auto"
           />
+          </div>
+          </div>
         </div>
       </section>
 
