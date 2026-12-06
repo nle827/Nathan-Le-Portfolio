@@ -23,7 +23,7 @@ export default function HomePage() {
             <div>
               <h1 className="display text-[40px] sm:text-[56px]">Nathan Le</h1>
               <p className="mt-2 text-[20px] sm:text-[22px] leading-snug text-[var(--ink-2)] max-w-[620px]">
-                I build business systems and the screens people use them through. Software developer in Los Angeles.
+                Software developer in Los Angeles. I build the Salesforce and web apps that businesses run on.
               </p>
             </div>
           </div>
@@ -42,17 +42,11 @@ export default function HomePage() {
       <section id="skills" className="bg-[var(--surface)] scroll-mt-16">
         <div className="max-w-[1080px] mx-auto px-5 py-20 sm:py-28">
           <h2 className="display text-[36px] sm:text-[48px]">Skills and technologies.</h2>
-          <dl className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="mt-10 border-b border-black/10">
             {skills.map((s) => (
-              <div key={s.group}>
-                <dt className="text-[15px] text-[var(--ink-2)]">{s.group}</dt>
-                <dd className="mt-3 flex flex-wrap gap-2">
-                  {s.items.map((item) => (
-                    <span key={item} className="rounded-full bg-white px-3.5 py-1.5 text-[15px] text-[var(--ink)] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]">
-                      {item}
-                    </span>
-                  ))}
-                </dd>
+              <div key={s.group} className="grid sm:grid-cols-[220px_1fr] gap-1 sm:gap-8 border-t border-black/10 py-4">
+                <dt className="text-[17px] font-semibold text-[var(--ink)]">{s.group}</dt>
+                <dd className="text-[17px] leading-relaxed text-[var(--ink-2)]">{s.items.join(", ")}</dd>
               </div>
             ))}
           </dl>

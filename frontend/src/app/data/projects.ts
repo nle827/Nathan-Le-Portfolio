@@ -21,23 +21,13 @@ export type Work = {
 
 export const works: Work[] = [
   {
-    title: "Trueline",
-    kind: "Case study and live demo",
-    years: "2026",
-    line: "One job from estimate to invoice to paid receipt. My public rebuild of the Homze system.",
+    title: "Homze and Trueline",
+    kind: "Salesforce Developer, plus a public rebuild",
+    years: "2025 – 2026",
+    line: "Built the Salesforce system a home renovation company runs on, then rebuilt it as Trueline so anyone can try it.",
     image: "/images/trueline/documents.webp",
     imageFit: "cover",
     gradient: ["#f4e7a1", "#f2b8c6", "#c9d39a"],
-    href: "/projects/trueline",
-  },
-  {
-    title: "Homze",
-    kind: "Salesforce Developer",
-    years: "2025 – 2026",
-    line: "Built the Salesforce system a home renovation company runs on.",
-    image: "/images/homze_logo.webp",
-    imageFit: "contain",
-    gradient: ["#1f2a1a", "#5b6a2c", "#2f3d5c"],
     href: "/projects/trueline",
   },
   {
