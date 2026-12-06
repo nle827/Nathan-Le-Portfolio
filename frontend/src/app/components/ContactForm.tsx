@@ -1,21 +1,13 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import ReCAPTCHA from "react-google-recaptcha";
-import { HiOutlineMail, HiOutlineLocationMarker, HiOutlineBadgeCheck } from "react-icons/hi";
 
 interface ContactSectionProps {
   topMargin?: string;
   className?: string;
 }
-
-const infoItems = [
-  { icon: HiOutlineMail, label: "nathanale27@gmail.com" },
-  { icon: HiOutlineLocationMarker, label: "Los Angeles, CA" },
-  { icon: HiOutlineBadgeCheck, label: "Available for hire" },
-];
 
 const ContactForm: React.FC<ContactSectionProps> = ({
   topMargin = "mt-0",
@@ -24,12 +16,13 @@ const ContactForm: React.FC<ContactSectionProps> = ({
   const formRef = useRef<HTMLFormElement>(null);
   const [isSending, setIsSending] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sent" | "error" | "captcha">("idle");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!captchaToken) {
-      alert("Please complete the reCAPTCHA");
+      setStatus("captcha");
       return;
     }
 
@@ -54,97 +47,70 @@ const ContactForm: React.FC<ContactSectionProps> = ({
       )
       .then(
         () => {
-          alert("✅ Message sent successfully!");
+          setStatus("sent");
           formRef.current?.reset();
           setCaptchaToken(null);
         },
         (error) => {
-          console.error("❌ FAILED...", error);
-          alert("❌ Failed to send message. Please try again later.");
+          console.error("EmailJS send failed", error);
+          setStatus("error");
         }
       )
       .finally(() => setIsSending(false));
   };
 
-  return (
-    <section
-      id="contact"
-      className={`${topMargin} py-16 sm:py-20 px-4 text-stone-900 ${className}`}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="glass max-w-5xl mx-auto rounded-[2.5rem] p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-10"
-      >
-        {/* Left: info */}
-        <div className="flex flex-col justify-center text-center md:text-left">
-          <span className="text-xs font-semibold tracking-widest uppercase text-[var(--olive-600)] mb-3">
-            Let&apos;s Connect
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-stone-900">Get in Touch</h2>
-          <p className="mb-8 text-stone-600">
-            Looking to collaborate or have any questions? Feel free to reach out!
-          </p>
+  const field =
+    "w-full px-4 py-3.5 rounded-xl bg-white border border-[var(--hairline)] text-[var(--ink)] placeholder:text-[#86868b] focus:outline-none focus:border-[var(--olive)] focus:ring-4 focus:ring-[var(--olive-tint)]";
 
-          <div className="flex flex-col gap-3 items-center md:items-start">
-            {infoItems.map(({ icon: Icon, label }) => (
-              <div key={label} className="flex items-center gap-3 text-stone-700">
-                <span className="glass rounded-full p-2">
-                  <Icon size={16} className="text-[var(--olive-600)]" />
-                </span>
-                <span className="text-sm">{label}</span>
-              </div>
-            ))}
-          </div>
+  return (
+    <section id="contact" className={`${topMargin} w-full bg-white ${className}`}>
+      <div className="max-w-[980px] mx-auto px-5 py-24 sm:py-32 grid gap-12 md:grid-cols-2">
+        <div>
+          <h2 className="display text-[40px] sm:text-[56px]">Let&apos;s talk.</h2>
+          <p className="mt-5 text-[21px] leading-snug text-[var(--ink-2)] max-w-md">
+            Hiring for a developer or systems role, or have something you want built? Send a note and I&apos;ll get back to you.
+          </p>
+          <dl className="mt-10 space-y-4 text-[17px]">
+            <div>
+              <dt className="text-[13px] text-[var(--ink-2)]">Email</dt>
+              <dd><a className="text-link" href="mailto:nathanale27@gmail.com">nathanale27@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt className="text-[13px] text-[var(--ink-2)]">Based in</dt>
+              <dd>Los Angeles, open to remote and hybrid</dd>
+            </div>
+          </dl>
         </div>
 
-        {/* Right: form */}
-        <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <input
-            name="name"
-            type="text"
-            placeholder="Your Name"
-            required
-            className="w-full px-4 py-3 rounded-xl border border-white/70 bg-white/60 text-stone-900
-              placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[var(--olive-500)]"
-          />
-          <input
-            name="email"
-            type="email"
-            placeholder="Your Email"
-            required
-            className="w-full px-4 py-3 rounded-xl border border-white/70 bg-white/60 text-stone-900
-              placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[var(--olive-500)]"
-          />
-          <textarea
-            name="message"
-            rows={4}
-            placeholder="Your Message"
-            required
-            className="w-full px-4 py-3 rounded-xl border border-white/70 bg-white/60 text-stone-900
-              placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[var(--olive-500)]"
-          ></textarea>
+        <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-3" noValidate={false}>
+          <label className="sr-only" htmlFor="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" placeholder="Name" required autoComplete="name" className={field} />
+          <label className="sr-only" htmlFor="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" placeholder="Email" required autoComplete="email" className={field} />
+          <label className="sr-only" htmlFor="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows={5} placeholder="Message" required className={field}></textarea>
 
-          <div className="flex justify-center sm:justify-start">
+          <div className="pt-1">
             <ReCAPTCHA
               sitekey="6LcyHdgrAAAAAHCr9O9IwvgZCo0NptUeuvSHMt1h"
-              onChange={(token) => setCaptchaToken(token)}
+              onChange={(token) => {
+                setCaptchaToken(token);
+                if (status === "captcha") setStatus("idle");
+              }}
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={isSending}
-            className="w-full px-6 py-3 rounded-full bg-[var(--olive-600)]
-              text-white text-base font-medium hover:bg-[var(--olive-700)]
-              transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--olive-600)] focus:ring-offset-2
-              disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isSending ? "Sending..." : "Send Message"}
+          <button type="submit" disabled={isSending} className="btn btn-olive mt-2 disabled:opacity-50 disabled:cursor-not-allowed">
+            {isSending ? "Sending…" : "Send message"}
           </button>
+
+          <p role="status" aria-live="polite" className="min-h-[1.5em] text-[15px]">
+            {status === "sent" && <span className="text-[var(--olive)]">Message sent. I&apos;ll reply to the email you gave.</span>}
+            {status === "error" && <span className="text-[#b3261e]">Your message didn&apos;t send. Try again, or email me directly.</span>}
+            {status === "captcha" && <span className="text-[#b3261e]">Check the reCAPTCHA box, then send again.</span>}
+          </p>
         </form>
-      </motion.div>
+      </div>
     </section>
   );
 };

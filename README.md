@@ -6,7 +6,7 @@ My personal portfolio site, built and designed by me.
 
 ## What it is
 
-A one-page portfolio with a detail page for each project. It covers my software work (Homze, Talkify, a Yelp data pipeline, a Reddit search engine), my brand work (Menacity Clothing), and my photography and video.
+A one-page portfolio with a detail page for each project. It leads with Trueline, my public rebuild of the Salesforce system I worked on at Homze, then my experience and other builds (Talkify, a Yelp data pipeline, a Reddit search engine). Brand and photo work lives on my design portfolio.
 
 ## Stack
 
@@ -43,4 +43,4 @@ Then open http://localhost:3000.
 
 ## Notes
 
-The site went through a full redesign. The current version uses a glassmorphism look with an olive accent, standardized project tiles, and simpler project pages. I use AI tools like Claude as part of my development workflow.
+The current version is an Apple-inspired redesign: white and light-gray sections, large system-font headlines, and olive as the accent color. I use AI tools like Claude as part of my development workflow.

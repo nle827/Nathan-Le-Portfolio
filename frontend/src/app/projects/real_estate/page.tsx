@@ -45,9 +45,10 @@ export default function DannyLeRealtyPage() {
     <ProjectDetailsClient
       title="Danny Le Realty"
       role="Marketing Specialist"
-      dates="Sept 2022 – Aug 2023"
+      dates="Sep 2022 – Aug 2023"
       about={aboutText}
       mainImage={projectMainImage}
+      mainImageBg="dark"
       imageFitConfig={imageFitConfig}
       galleryItems={galleryItems}
       highlights={highlights}

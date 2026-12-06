@@ -36,6 +36,7 @@ export default function YelpAnalysisPage() {
       title="Yelp Data Analysis"
       about={aboutText}
       mainImage={projectMainImage}
+      mainImageBg="dark"
       imageFitConfig={imageFitConfig}
       galleryItems={[]}
       highlights={highlights}

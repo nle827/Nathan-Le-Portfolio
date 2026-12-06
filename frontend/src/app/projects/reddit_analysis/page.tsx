@@ -36,6 +36,7 @@ export default function RedditAnalysisPage() {
       title="Reddit Data Search Engine"
       about={aboutText}
       mainImage={projectMainImage}
+      mainImageBg="dark"
       imageFitConfig={imageFitConfig}
       galleryItems={[]}
       highlights={highlights}

@@ -38,9 +38,10 @@ export default function MenacityPage() {
     <ProjectDetailsClient
       title="Menacity Clothing"
       role="Founder"
-      dates="Aug 2023 – Dec 2025"
+      dates="Aug 2023 – Jun 2025"
       about={aboutText}
       mainImage={projectMainImage}
+      mainImageBg="dark"
       imageFitConfig={imageFitConfig}
       galleryItems={galleryItems}
       highlights={highlights}

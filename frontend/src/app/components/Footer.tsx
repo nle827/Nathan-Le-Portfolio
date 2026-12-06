@@ -1,31 +1,24 @@
-import Link from "next/link";
-
-const links = [
-  { name: "About", href: "/#about" },
-  { name: "Work", href: "/#work" },
-  { name: "Impact", href: "/#impact" },
-  { name: "Contact", href: "/#contact" },
-];
+import { links } from "../data/projects";
 
 const Footer = () => {
   return (
-    <footer className="relative w-full py-10 px-6 flex flex-col items-center gap-4">
-      <span className="text-base font-semibold text-[var(--olive-800)]">Nathan Le</span>
-
-      <nav>
-        <ul className="flex flex-wrap items-center justify-center gap-6">
-          {links.map((link) => (
-            <li key={link.name}>
-              <Link href={link.href} className="text-sm text-stone-600 hover:text-[var(--olive-700)] transition-colors">
-                {link.name}
-              </Link>
-            </li>
-          ))}
+    <footer className="w-full bg-[var(--surface)] border-t border-black/[0.06]">
+      <div className="max-w-[980px] mx-auto px-5 py-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between text-[12px] text-[var(--ink-2)]">
+        <span>© {new Date().getFullYear()} Nathan Le. Designed and built by me.</span>
+        <ul className="flex flex-wrap gap-6">
+          <li>
+            <a href={`mailto:${links.email}`} className="hover:text-[var(--ink)]">Email</a>
+          </li>
+          <li>
+            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink)]">LinkedIn</a>
+          </li>
+          <li>
+            <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink)]">GitHub</a>
+          </li>
+          <li>
+            <a href={links.creativePortfolio} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink)]">Design portfolio</a>
+          </li>
         </ul>
-      </nav>
-
-      <div className="text-xs text-stone-400">
-        © {new Date().getFullYear()} Nathan Le. All rights reserved.
       </div>
     </footer>
   );

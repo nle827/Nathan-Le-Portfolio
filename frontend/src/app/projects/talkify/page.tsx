@@ -36,6 +36,7 @@ export default function TalkifyPage() {
       title="Talkify"
       about={aboutText}
       mainImage={projectMainImage}
+      mainImageBg="dark"
       imageFitConfig={imageFitConfig}
       galleryItems={[]}
       highlights={highlights}

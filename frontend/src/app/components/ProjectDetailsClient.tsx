@@ -1,11 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { HiCheck } from "react-icons/hi";
-import ClickButton from "../components/ClickButton";
-import ContactFormWrapper from "../components/ContactFormWrapper";
+import ContactCTA from "./ContactCTA";
 
 export type TechStackCategory = {
   heading: string;
@@ -36,6 +31,7 @@ type ProjectDetailsProps = {
   highlights?: string[];
   techStack?: TechStackCategory[];
   galleryCols?: number;
+  stackTitle?: string;
 };
 
 export default function ProjectDetailsClient({
@@ -46,160 +42,125 @@ export default function ProjectDetailsClient({
   urlLabel,
   about,
   mainImage,
-  mainImageBg = "dark",
+  mainImageBg = "light",
   imageFitConfig,
   galleryItems = [],
   highlights = [],
   techStack = [],
   galleryCols,
+  stackTitle = "Built with",
 }: ProjectDetailsProps) {
+  const fitClass = (fit: string) =>
+    fit === "cover" ? "object-cover" : fit === "fill" ? "object-fill" : "object-contain";
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="min-h-screen text-stone-900 p-4 sm:p-6 pt-28"
-    >
-      <div className="max-w-5xl mx-auto space-y-6">
-        <div className="glass rounded-[2.5rem] p-6 sm:p-10 space-y-8">
-          {/* Back Button */}
-          <Link href="/#work">
-            <ClickButton className="inline-block mb-2 px-4 py-2 glass rounded-full text-stone-700 hover:text-[var(--olive-700)] transition text-sm font-medium">
-              ← Back to Work
-            </ClickButton>
+    <main className="pt-12">
+      <section className="bg-white">
+        <div className="max-w-[980px] mx-auto px-5 pt-14 pb-16 sm:pt-20">
+          <Link href="/#work" className="text-[15px] text-[var(--olive)] hover:underline">
+            All work
           </Link>
+          <h1 className="display mt-6 text-[48px] sm:text-[72px]">{title}</h1>
+          {(role || dates) && (
+            <p className="mt-3 text-[21px] text-[var(--ink-2)]">
+              {[role, dates].filter(Boolean).join(", ")}
+            </p>
+          )}
+          {url && (
+            <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-olive mt-8">
+              {urlLabel ?? "Visit the site"}
+            </a>
+          )}
+        </div>
+      </section>
 
-          {/* Title + View Website */}
-          <div className="flex justify-between items-center flex-wrap gap-4">
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <h1 className="text-3xl sm:text-4xl font-bold text-stone-900">{title}</h1>
-              {(role || dates) && (
-                <p className="text-sm text-stone-500 mt-1">
-                  {role}
-                  {role && dates ? " · " : ""}
-                  {dates}
-                </p>
-              )}
-            </motion.div>
+      <section className="bg-white">
+        <div className="max-w-[1080px] mx-auto px-5">
+          <div
+            className={`relative w-full aspect-[16/8] rounded-[28px] overflow-hidden ${
+              mainImageBg === "dark" ? "bg-black" : "bg-[var(--surface)]"
+            }`}
+          >
+            <Image
+              src={mainImage}
+              alt={`${title} cover image`}
+              fill
+              priority
+              sizes="(max-width: 1080px) 100vw, 1080px"
+              className={`${fitClass(imageFitConfig.mainImageFit)} ${imageFitConfig.mainImageFit === "contain" ? "p-10" : ""}`}
+            />
+          </div>
+        </div>
+      </section>
 
-            {url && (
-              <a href={url} target="_blank" rel="noopener noreferrer">
-                <ClickButton className="inline-block px-4 py-2 rounded-full bg-[var(--olive-600)] text-white hover:bg-[var(--olive-700)] transition text-sm font-medium">
-                  {urlLabel ?? "View Website"}
-                </ClickButton>
-              </a>
+      <section className="bg-white">
+        <div className="max-w-[980px] mx-auto px-5 py-20 sm:py-24 grid gap-14 md:grid-cols-[1.4fr_1fr]">
+          <div>
+            <h2 className="display text-[32px] sm:text-[40px]">Overview</h2>
+            <p className="mt-5 text-[19px] leading-relaxed text-[var(--ink)]/85">{about}</p>
+
+            {highlights.length > 0 && (
+              <>
+                <h2 className="display mt-14 text-[32px] sm:text-[40px]">Highlights</h2>
+                <ul className="mt-5 border-t border-[var(--hairline)]">
+                  {highlights.map((point) => (
+                    <li key={point} className="py-4 border-b border-[var(--hairline)] text-[17px] text-[var(--ink)]/85">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
           </div>
 
-          {/* Main Image */}
-          <div className={`relative w-full h-64 rounded-2xl overflow-hidden ${mainImageBg === "light" ? "bg-white" : "bg-stone-900"}`}>
-            <Image
-              src={mainImage}
-              alt={`${title} main image`}
-              fill
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              className={imageFitConfig.mainImageFit === "cover" ? "object-cover" : "object-contain"}
-            />
-          </div>
-
-          {/* About */}
-          <section>
-            <h2 className="text-xs font-semibold tracking-widest uppercase text-[var(--olive-600)] mb-2">
-              About
-            </h2>
-            <p className="text-stone-600 leading-relaxed">{about}</p>
-          </section>
-
-          {/* Highlights */}
-          {highlights.length > 0 && (
-            <section>
-              <h2 className="text-xs font-semibold tracking-widest uppercase text-[var(--olive-600)] mb-3">
-                Highlights
-              </h2>
-              <ul className="flex flex-col gap-2">
-                {highlights.map((point, i) => (
-                  <li key={i} className="flex items-start gap-2 text-stone-600">
-                    <HiCheck className="mt-1 shrink-0 text-[var(--olive-600)]" size={16} />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {/* Tech Stack */}
           {techStack.length > 0 && (
-            <section>
-              <h2 className="text-xs font-semibold tracking-widest uppercase text-[var(--olive-600)] mb-3">
-                Tech Stack
-              </h2>
-              <div className="flex flex-col gap-4">
-                {techStack.map((category, idx) => (
-                  <div key={idx}>
-                    <h3 className="text-sm font-semibold text-stone-800 mb-1">{category.heading}</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {category.items.map((item, i) => (
-                        <span key={i} className="glass rounded-full px-3 py-1 text-sm text-stone-700">
-                          {item}
-                        </span>
-                      ))}
-                    </div>
+            <aside className="bg-[var(--surface)] rounded-[28px] p-8 self-start">
+              <h2 className="text-[21px] font-semibold tracking-tight">{stackTitle}</h2>
+              <dl className="mt-4 space-y-4">
+                {techStack.map((c) => (
+                  <div key={c.heading}>
+                    <dt className="text-[13px] text-[var(--ink-2)]">{c.heading}</dt>
+                    <dd className="text-[17px]">{c.items.join(", ")}</dd>
                   </div>
                 ))}
-              </div>
-            </section>
-          )}
-
-          {/* Gallery */}
-          {galleryItems.length > 0 && (
-            <section>
-              <h2 className="text-xs font-semibold tracking-widest uppercase text-[var(--olive-600)] mb-3">
-                Gallery
-              </h2>
-              <div
-                className={`grid gap-4 ${
-                  galleryCols === 1
-                    ? "grid-cols-1"
-                    : galleryCols === 2
-                    ? "sm:grid-cols-2"
-                    : "sm:grid-cols-3"
-                }`}
-              >
-                {galleryItems.map((item, index) => (
-                  <div
-                    key={index}
-                    className={`relative w-full rounded-xl overflow-hidden bg-stone-900 ${
-                      item.aspect === "9-16"
-                        ? "aspect-[9/16]"
-                        : item.aspect === "16-9"
-                        ? "aspect-[16/9]"
-                        : "aspect-square"
-                    }`}
-                  >
-                    {item.type === "image" ? (
-                      <Image
-                        src={item.src}
-                        alt={`Gallery item ${index + 1}`}
-                        fill
-                        sizes={`(max-width: 768px) 100vw, ${Math.round(100 / (galleryCols ?? 3))}vw`}
-                        className={`object-${item.fit}`}
-                      />
-                    ) : (
-                      <video src={item.src} controls className={`w-full h-full object-${item.fit}`} />
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
+              </dl>
+            </aside>
           )}
         </div>
+      </section>
 
-        {/* Contact */}
-        <ContactFormWrapper topMargin="mt-8" />
-      </div>
-    </motion.div>
+      {galleryItems.length > 0 && (
+        <section className="bg-[var(--surface)]">
+          <div
+            className={`max-w-[1080px] mx-auto px-5 py-20 grid gap-5 ${
+              galleryCols === 1 ? "grid-cols-1" : galleryCols === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
+            }`}
+          >
+            {galleryItems.map((item, index) => (
+              <div
+                key={item.src}
+                className={`relative w-full rounded-[20px] overflow-hidden bg-black ${
+                  item.aspect === "9-16" ? "aspect-[9/16]" : "aspect-[16/9]"
+                }`}
+              >
+                {item.type === "image" ? (
+                  <Image
+                    src={item.src}
+                    alt={`${title} image ${index + 1}`}
+                    fill
+                    sizes={`(max-width: 768px) 100vw, ${Math.round(100 / (galleryCols || 3))}vw`}
+                    className={fitClass(item.fit)}
+                  />
+                ) : (
+                  <video src={item.src} controls className={`w-full h-full ${fitClass(item.fit)}`} />
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <ContactCTA />
+    </main>
   );
 }
