@@ -1,194 +1,246 @@
-.page {
-  --pad: clamp(14px, 2.4vw, 28px);
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  gap: var(--pad);
-  padding: var(--pad);
-  padding-top: clamp(22px, 4vw, 48px);
+/* The split position, animatable so the halves slide smoothly */
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
 }
 
-/* Name, one line and the contact button */
-.intro {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px 32px;
-  flex-wrap: wrap;
-  padding: 0 clamp(2px, 1vw, 12px);
-}
-.name {
-  font-size: clamp(40px, 6vw, 64px);
-}
-.line {
-  margin-top: 8px;
-  font-size: clamp(17px, 1.8vw, 22px);
-  line-height: 1.35;
-  color: var(--ink-2);
-  max-width: 34ch;
-}
-
-/* The two portfolios */
-.doors {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--pad);
-  min-height: 420px;
-}
-.door {
+.stage {
+  --split: 50%;
+  --dev-bg: #0b1f18;
+  --dev-glow: #1f4d3a;
+  --design-bg: #1e0e0a;
+  --design-glow: #5a2416;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
   overflow: hidden;
-  border-radius: clamp(18px, 2.2vw, 28px);
+  background: #0b0b0c;
+  color: #f2f1ee;
   isolation: isolate;
-  text-decoration: none;
+  transition: --split 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.label {
-  position: relative;
-  padding: clamp(18px, 3vw, 40px);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+/* Slide the split toward whichever side is hovered or focused */
+.stage:has(.doorDev:hover),
+.stage:has(.doorDev:focus-visible) {
+  --split: 57%;
 }
-.title {
-  font-size: clamp(36px, 5.2vw, 72px);
-}
-.sub {
-  font-size: clamp(15px, 1.5vw, 19px);
-  line-height: 1.35;
-  max-width: 30ch;
-}
-.pill {
-  margin-top: 12px;
-  align-self: flex-start;
-  padding: 0.5rem 1.05rem;
-  border-radius: 980px;
-  font-size: 15px;
-  font-weight: 500;
-  transition: background-color 0.25s ease, color 0.25s ease;
+.stage:has(.doorDesign:hover),
+.stage:has(.doorDesign:focus-visible) {
+  --split: 43%;
 }
 
-/* Developer: a light panel with the product screen floating in it */
-.dev {
-  background: #e8e8ed;
-  color: var(--ink);
-}
-.dev .sub {
-  color: var(--ink-2);
-}
-.dev .pill {
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
-}
-.dev:hover .pill,
-.dev:focus-visible .pill {
-  background: var(--ink);
-  color: #fff;
-}
-.shot {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
-  mask-image: linear-gradient(to bottom, #000 78%, transparent);
-}
-.shot img {
-  position: absolute;
-  top: clamp(22px, 9%, 64px);
-  left: clamp(16px, 7%, 56px);
-  width: 122%;
-  max-width: none;
-  height: auto;
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 18px 50px -12px rgba(0, 0, 0, 0.25);
-  transform-origin: left top;
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-/* Design: the portrait, full bleed */
-.design {
-  background: #111;
-  color: #fff;
-}
-.design::after {
-  content: "";
+/* ---------- The two tinted halves ---------- */
+.tint {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.18) 42%, rgba(0, 0, 0, 0) 65%);
 }
-.photo {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 50% 12%;
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+.tintDev {
+  background: radial-gradient(70% 60% at 30% 55%, var(--dev-glow), transparent 70%), var(--dev-bg);
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
 }
-.design .sub {
-  color: rgba(255, 255, 255, 0.86);
+.tintDesign {
+  background: radial-gradient(70% 60% at 70% 55%, var(--design-glow), transparent 70%), var(--design-bg);
+  clip-path: inset(0 0 0 var(--split));
 }
-.design .pill {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.16);
+/* Same position in both halves, so the two copies line up into one person */
+.portrait {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 88%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* The line between the halves, with a frosted knob like a before/after slider */
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+.knob {
+  position: absolute;
+  top: 74%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
-.design:hover .pill,
-.design:focus-visible .pill {
-  background: #fff;
-  color: #000;
+.knob::before,
+.knob::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+.knob::before {
+  left: 13px;
+  transform: translateY(-50%) rotate(-45deg);
+}
+.knob::after {
+  right: 13px;
+  transform: translateY(-50%) rotate(135deg);
 }
 
-.door:hover .photo,
-.door:focus-visible .photo,
-.door:hover .shot img,
-.door:focus-visible .shot img {
-  transform: scale(1.035);
+/* ---------- Frosted glass ---------- */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 1px 2px rgba(0, 0, 0, 0.2);
+  border-radius: 980px;
 }
 
-/* Phones: one column, the two portfolios stacked */
+/* ---------- Top bar ---------- */
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(14px, 2.2vw, 24px) clamp(14px, 2.6vw, 32px);
+}
+.name {
+  padding: 0.45rem 0.95rem;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.contact {
+  padding: 0.4rem 0.85rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+.contact:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- The two doors ---------- */
+.doors {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  color: #fff;
+  text-decoration: none;
+  outline: none;
+  transition: left 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), right 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.doorDev {
+  left: 0;
+  right: calc(100% - var(--split));
+  align-items: flex-start;
+  padding-left: clamp(20px, 6vw, 96px);
+}
+.doorDesign {
+  left: var(--split);
+  right: 0;
+  align-items: flex-end;
+  text-align: right;
+  padding-right: clamp(20px, 6vw, 96px);
+}
+.word {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(30px, 4.6vw, 64px);
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+}
+.doorDesign .word {
+  /* the tracking adds space after the last letter; pull it back so the right edge lines up */
+  margin-right: -0.22em;
+}
+.chip {
+  padding: 0.5rem 1rem;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.88);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.door:hover .chip,
+.door:focus-visible .chip {
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+}
+
+/* ---------- Phones: keep the split, move the words to the bottom of each half ---------- */
 @media (max-width: 700px) {
-  .intro {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .line {
-    max-width: none;
-  }
-  .doors {
-    grid-template-columns: 1fr;
-    min-height: 0;
+  .portrait {
+    height: 76%;
   }
   .door {
-    min-height: 62svh;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-bottom: 28px;
   }
-  .shot img {
-    width: 190%;
-    border-radius: 10px;
+  .doorDev {
+    padding-left: 16px;
+  }
+  .doorDesign {
+    padding-right: 16px;
+  }
+  .word {
+    font-size: clamp(18px, 5.4vw, 26px);
+    letter-spacing: 0.16em;
+  }
+  .doorDesign .word {
+    margin-right: -0.16em;
+  }
+  .chip {
+    font-size: 11.5px;
+    padding: 0.4rem 0.7rem;
+    max-width: 40vw;
+  }
+  .knob {
+    top: 50%;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .door {
-    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .design {
-    animation-delay: 0.08s;
+  .portrait {
+    animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 }
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translate(-50%, 18px);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: translate(-50%, 0);
   }
 }

@@ -1,58 +1,42 @@
 import Image from "next/image";
-import Link from "next/link";
 import { links } from "./data/projects";
 import styles from "./home.module.css";
 
-// The front door: name, one line, contact, and the two portfolios.
+// The front door: one portrait split down the middle.
+// Left half is the developer portfolio, right half the design portfolio.
+// Hovering or focusing a side slides the split toward it (see home.module.css).
 export default function HomePage() {
   return (
-    <main className={styles.page}>
-      <header className={styles.intro}>
-        <div>
-          <h1 className={`display ${styles.name}`}>Nathan Le</h1>
-          <p className={styles.line}>
-            Software developer in Los Angeles. I build and design the systems that businesses run on.
-          </p>
-        </div>
-        <a href={`mailto:${links.email}`} className="btn btn-olive">
-          Get in touch
+    <main className={styles.stage}>
+      <h1 className="sr-only">Nathan Le, developer and designer</h1>
+
+      {/* The two halves of the background and the two tinted copies of the portrait */}
+      <div className={`${styles.tint} ${styles.tintDev}`} aria-hidden="true">
+        <Image src="/images/home/nathan-dev.webp" alt="" width={1149} height={1600} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
+      </div>
+      <div className={`${styles.tint} ${styles.tintDesign}`} aria-hidden="true">
+        <Image src="/images/home/nathan-design.webp" alt="" width={1149} height={1600} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
+      </div>
+      <div className={styles.divider} aria-hidden="true">
+        <span className={styles.knob} />
+      </div>
+
+      <header className={styles.bar}>
+        <span className={`${styles.glass} ${styles.name}`}>Nathan Le</span>
+        <a href={`mailto:${links.email}`} className={`${styles.glass} ${styles.contact}`}>
+          Contact
         </a>
       </header>
 
       <nav className={styles.doors} aria-label="Portfolios">
-        <Link href="/dev" className={`${styles.door} ${styles.dev}`}>
-          <div className={styles.shot}>
-            <Image
-              src="/images/trueline/board.webp"
-              alt=""
-              width={1410}
-              height={600}
-              priority
-              sizes="(max-width: 700px) 100vw, 60vw"
-            />
-          </div>
-          <div className={styles.label}>
-            <h2 className={`display ${styles.title}`}>Developer</h2>
-            <p className={styles.sub}>Business systems and full-stack builds.</p>
-            <span className={styles.pill}>View work</span>
-          </div>
-        </Link>
-
+        <a href="/dev" className={`${styles.door} ${styles.doorDev}`}>
+          <span className={styles.word}>Developer</span>
+          <span className={`${styles.glass} ${styles.chip}`}>Business systems and full-stack builds</span>
+        </a>
         {/* The design portfolio is static HTML in public/design, so it gets a plain link */}
-        <a href="/design" className={`${styles.door} ${styles.design}`}>
-          <Image
-            src="/images/shinsei_static_portrait.webp"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 700px) 100vw, 50vw"
-            className={styles.photo}
-          />
-          <div className={styles.label}>
-            <h2 className={`display ${styles.title}`}>Design</h2>
-            <p className={styles.sub}>Brand, campaign and web design.</p>
-            <span className={styles.pill}>View work</span>
-          </div>
+        <a href="/design" className={`${styles.door} ${styles.doorDesign}`}>
+          <span className={styles.word}>Design</span>
+          <span className={`${styles.glass} ${styles.chip}`}>Brand, campaigns, web and video</span>
         </a>
       </nav>
     </main>
