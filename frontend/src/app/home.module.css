@@ -199,7 +199,7 @@
 /* ---------- Phones: keep the split, move the words to the bottom of each half ---------- */
 @media (max-width: 700px) {
   .portrait {
-    height: 76%;
+    height: 70%;
   }
   .door {
     justify-content: flex-end;

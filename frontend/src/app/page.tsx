@@ -12,10 +12,10 @@ export default function HomePage() {
 
       {/* The two halves of the background and the two tinted copies of the portrait */}
       <div className={`${styles.tint} ${styles.tintDev}`} aria-hidden="true">
-        <Image src="/images/home/nathan-dev.webp" alt="" width={1149} height={1600} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
+        <Image src="/images/home/nathan-dev-bust.webp" alt="" width={1525} height={1500} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
       </div>
       <div className={`${styles.tint} ${styles.tintDesign}`} aria-hidden="true">
-        <Image src="/images/home/nathan-design.webp" alt="" width={1149} height={1600} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
+        <Image src="/images/home/nathan-design-bust.webp" alt="" width={1525} height={1500} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
       </div>
       <div className={styles.divider} aria-hidden="true">
         <span className={styles.knob} />
