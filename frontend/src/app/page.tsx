@@ -4,7 +4,7 @@ import styles from "./home.module.css";
 
 // The front door: one portrait split down the middle.
 // Left half is the developer portfolio, right half the design portfolio.
-// Hovering or focusing a side slides the split toward it (see home.module.css).
+// Hovering or focusing a side lights it up and dims the other (see home.module.css).
 export default function HomePage() {
   return (
     <main className={styles.stage}>
@@ -17,12 +17,11 @@ export default function HomePage() {
       <div className={`${styles.tint} ${styles.tintDesign}`} aria-hidden="true">
         <Image src="/images/home/nathan-design-bust.webp" alt="" width={1525} height={1500} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
       </div>
-      <div className={styles.divider} aria-hidden="true">
-        <span className={styles.knob} />
-      </div>
+      <div className={styles.divider} aria-hidden="true" />
 
       <header className={styles.bar}>
         <span className={`${styles.glass} ${styles.name}`}>Nathan Le</span>
+        <p className={styles.line}>I build the systems businesses run on and the brands people remember.</p>
         <a href={`mailto:${links.email}`} className={`${styles.glass} ${styles.contact}`}>
           Contact
         </a>
