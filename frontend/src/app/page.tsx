@@ -16,10 +16,10 @@ export default function HomePage() {
 
       {/* The two halves of the background and the two tinted copies of the portrait */}
       <div className={`${styles.tint} ${styles.tintDev}`} aria-hidden="true">
-        <Image src="/images/home/nathan-dev-bust.webp" alt="" width={1525} height={1500} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
+        <Image src="/images/home/nathan-dev-bust2.webp" alt="" width={1525} height={1500} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
       </div>
       <div className={`${styles.tint} ${styles.tintDesign}`} aria-hidden="true">
-        <Image src="/images/home/nathan-design-bust.webp" alt="" width={1525} height={1500} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
+        <Image src="/images/home/nathan-design-bust2.webp" alt="" width={1525} height={1500} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
       </div>
 
       <header className={styles.bar}>
