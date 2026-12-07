@@ -3,7 +3,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nathan-le-portfolio.vercel.app"),
+  metadataBase: new URL("https://nathanale.com"),
   title: {
     default: "Nathan Le | Software & Business Systems Developer",
     template: "%s | Nathan Le",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Nathan Le | Software & Business Systems Developer",
     description:
       "Software developer in Los Angeles who builds business systems. See Trueline, a job-management demo from estimate to paid receipt.",
-    url: "https://nathan-le-portfolio.vercel.app/dev",
+    url: "https://nathanale.com/dev",
     siteName: "Nathan Le",
     images: [{ url: "/images/headshot.webp", width: 1200, height: 1200 }],
     type: "website",

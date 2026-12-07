@@ -9,14 +9,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nathan-le-portfolio.vercel.app"),
+  metadataBase: new URL("https://nathanale.com"),
   title: "Nathan Le",
   description:
     "Nathan Le is a software developer and designer in Los Angeles. See his development work or his design work.",
   openGraph: {
     title: "Nathan Le",
     description: "Software developer in Los Angeles. I build and design the systems that businesses run on.",
-    url: "https://nathan-le-portfolio.vercel.app",
+    url: "https://nathanale.com",
     siteName: "Nathan Le",
     images: [{ url: "/images/headshot.webp", width: 1200, height: 1200 }],
     type: "website",

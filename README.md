@@ -2,7 +2,7 @@
 
 My personal portfolio site, built and designed by me.
 
-**Live site:** [nathan-le-portfolio.vercel.app](https://nathan-le-portfolio.vercel.app)
+**Live site:** [nathan-le-portfolio.vercel.app](https://nathanale.com)
 
 ## What it is
 

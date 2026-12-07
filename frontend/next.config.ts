@@ -7,9 +7,17 @@ import type { NextConfig } from "next";
 const designPages = ["cafe", "menacity", "shinsei", "trueline"];
 const lanternPages = ["menu", "order", "visit", "board"];
 
+const SITE = "https://nathanale.com";
+// The old Vercel address is on older resumes and applications: send it to the matching page on the real domain
+const oldHost = [{ type: "host" as const, value: "nathan-le-portfolio.vercel.app" }];
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // Old developer homepage -> the developer portfolio, since that's what those links meant
+      { source: "/", has: oldHost, destination: `${SITE}/dev`, permanent: true },
+      { source: "/projects/:slug*", has: oldHost, destination: `${SITE}/dev/projects/:slug*`, permanent: true },
+      { source: "/:path*", has: oldHost, destination: `${SITE}/:path*`, permanent: true },
       // Old developer links (resumes, LinkedIn) keep working
       { source: "/projects/:slug*", destination: "/dev/projects/:slug*", permanent: true },
       // Design site: one canonical address per page
