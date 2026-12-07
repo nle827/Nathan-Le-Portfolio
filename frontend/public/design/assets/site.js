@@ -111,7 +111,7 @@
         '<div class="intro-body">' +
           '<span class="label">Designer and developer \u00b7 Los Angeles</span>' +
           '<h2 id="about-title">Nathan Le</h2>' +
-          '<p class="lede">I build websites for brands whose spaces already have a soul.</p>' +
+          '<p class="lede">I make brands feel as good online as they do in person.</p>' +
           '<p>Caf\u00e9s, studios and small fashion labels usually look better in person than online. I design and build the version of their website that feels like walking through the door, and I make sure it works and sells once people are inside.</p>' +
           '<p>I studied computer science at UC Riverside, spent a year building business software for a home renovation company, and run a small outerwear label of my own.</p>' +
           '<div class="facts">' +
