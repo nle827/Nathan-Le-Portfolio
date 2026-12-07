@@ -1,6 +1,10 @@
 import Image from "next/image";
+import { Bricolage_Grotesque } from "next/font/google";
 import { links } from "./data/projects";
 import styles from "./home.module.css";
+
+// Accent face for the one-liner, the same one the design portfolio uses for its statements
+const accent = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500"], display: "swap" });
 
 // The front door: one portrait split down the middle.
 // Left half is the developer portfolio, right half the design portfolio.
@@ -20,7 +24,7 @@ export default function HomePage() {
 
       <header className={styles.bar}>
         <span className={`${styles.glass} ${styles.name}`}>Nathan Le</span>
-        <p className={styles.line}>Half engineer. Half art director.</p>
+        <p className={`${styles.line} ${accent.className}`}>I build the systems businesses run on and the brands people remember.</p>
         <a href={`mailto:${links.email}`} className={`${styles.glass} ${styles.contact}`}>
           Contact
         </a>

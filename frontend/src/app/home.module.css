@@ -93,9 +93,9 @@
   transform: translateX(-50%);
   white-space: nowrap;
   text-align: center;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   line-height: 1.35;
   color: #fff;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
@@ -176,8 +176,8 @@
   color: rgba(255, 255, 255, 0.88);
 }
 
-/* Narrower screens: the one-liner drops below the name and Contact */
-@media (max-width: 900px) {
+/* Narrower screens: the one-liner drops below the name and Contact so they never collide */
+@media (max-width: 980px) {
   .bar {
     flex-wrap: wrap;
   }
