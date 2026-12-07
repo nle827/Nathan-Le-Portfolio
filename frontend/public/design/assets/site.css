@@ -215,7 +215,7 @@ form.inquiry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
   .intro { grid-template-columns: 1fr; }
   /* Phones: a little taller than before, framed so the top of the head sits near the top edge */
   .intro .frame { min-height: 320px; }
-  .intro .plate { background-position: 50% 60%; }
+  .intro .plate { background-position: 50% 52%; }
   .intro-body, .contact { padding: 32px 22px 26px; }
   .contact { grid-template-columns: 1fr; gap: 24px; }
   form.inquiry { grid-template-columns: 1fr; }
