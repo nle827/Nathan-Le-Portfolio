@@ -15,17 +15,17 @@ export const metadata: Metadata = {
     "Nathan Le is a software developer and designer in Los Angeles. See his development work or his design work.",
   openGraph: {
     title: "Nathan Le",
-    description: "Software developer in Los Angeles. I build and design the systems that businesses run on.",
+    description: "I build the systems businesses run on and the brands people remember. Developer and designer in Los Angeles.",
     url: "https://nathanale.com",
     siteName: "Nathan Le",
-    images: [{ url: "/images/headshot.webp", width: 1200, height: 1200 }],
+    images: [{ url: "/images/og-home.jpg", width: 1200, height: 630 }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Nathan Le",
-    description: "Software developer in Los Angeles. I build and design the systems that businesses run on.",
-    images: ["/images/headshot.webp"],
+    description: "I build the systems businesses run on and the brands people remember. Developer and designer in Los Angeles.",
+    images: ["/images/og-home.jpg"],
   },
 };
 

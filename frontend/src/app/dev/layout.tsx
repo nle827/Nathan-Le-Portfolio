@@ -16,7 +16,7 @@ export const metadata: Metadata = {
       "Software developer in Los Angeles who builds business systems. See Trueline, a job-management demo from estimate to paid receipt.",
     url: "https://nathanale.com/dev",
     siteName: "Nathan Le",
-    images: [{ url: "/images/headshot.webp", width: 1200, height: 1200 }],
+    images: [{ url: "/images/headshot.jpg", width: 1200, height: 1200 }],
     type: "website",
   },
   twitter: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: "Nathan Le | Software & Business Systems Developer",
     description:
       "Software developer in Los Angeles who builds business systems. See Trueline, a job-management demo from estimate to paid receipt.",
-    images: ["/images/headshot.webp"],
+    images: ["/images/headshot.jpg"],
   },
 };
 
