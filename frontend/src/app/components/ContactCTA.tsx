@@ -9,7 +9,7 @@ export default function ContactCTA() {
         <p className="mt-4 text-[19px] text-[var(--ink-2)]">Hiring, or have something you want built? Send me a note.</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a href={`mailto:${links.email}`} className="btn btn-olive">Email me</a>
-          <Link href="/#work" className="btn btn-ghost">See all work</Link>
+          <Link href="/dev#work" className="btn btn-ghost">See all work</Link>
         </div>
       </div>
     </section>

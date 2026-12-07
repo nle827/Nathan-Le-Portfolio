@@ -1,72 +1,60 @@
 import Image from "next/image";
-import WorkList from "./components/WorkList";
-import { works, links } from "./data/projects";
-import { skills } from "./data/about";
+import Link from "next/link";
+import { links } from "./data/projects";
+import styles from "./home.module.css";
 
+// The front door: name, one line, contact, and the two portfolios.
 export default function HomePage() {
   return (
-    <main>
-      {/* Intro */}
-      <section className="bg-white">
-        <div className="max-w-[1080px] mx-auto px-5 pt-28 sm:pt-36 pb-14 sm:pb-20">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-full overflow-hidden bg-[var(--surface)]">
-              <Image
-                src="/images/headshot.webp"
-                alt="Nathan Le"
-                fill
-                priority
-                sizes="112px"
-                className="object-cover object-center focus-in"
-              />
-            </div>
-            <div>
-              <h1 className="display text-[40px] sm:text-[56px]">Nathan Le</h1>
-              <p className="mt-2 text-[20px] sm:text-[22px] leading-snug text-[var(--ink-2)] max-w-[620px]">
-                Software developer in Los Angeles. I build and design the systems that businesses run on.
-              </p>
-            </div>
-          </div>
+    <main className={styles.page}>
+      <header className={styles.intro}>
+        <div>
+          <h1 className={`display ${styles.name}`}>Nathan Le</h1>
+          <p className={styles.line}>
+            Software developer in Los Angeles. I build and design the systems that businesses run on.
+          </p>
         </div>
-      </section>
+        <a href={`mailto:${links.email}`} className="btn btn-olive">
+          Get in touch
+        </a>
+      </header>
 
-      {/* Work */}
-      <section id="work" className="bg-white scroll-mt-20">
-        <div className="max-w-[1080px] mx-auto px-5 pb-20 sm:pb-28">
-          <h2 className="text-[15px] text-[var(--ink-2)] mb-3">Selected work</h2>
-          <WorkList works={works} />
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section id="skills" className="bg-[var(--surface)] scroll-mt-16">
-        <div className="max-w-[1080px] mx-auto px-5 py-20 sm:py-28">
-          <h2 className="display text-[36px] sm:text-[48px]">Skills and technologies.</h2>
-          <dl className="mt-10 border-b border-black/10">
-            {skills.map((s) => (
-              <div key={s.group} className="grid sm:grid-cols-[220px_1fr] gap-1 sm:gap-8 border-t border-black/10 py-4">
-                <dt className="text-[17px] font-semibold text-[var(--ink)]">{s.group}</dt>
-                <dd className="text-[17px] leading-relaxed text-[var(--ink-2)]">{s.items.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="bg-white scroll-mt-16">
-        <div className="max-w-[1080px] mx-auto px-5 py-20 sm:py-28 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-          <div>
-            <h2 className="display text-[36px] sm:text-[48px]">Let&apos;s talk.</h2>
-            <p className="mt-3 text-[20px] text-[var(--ink-2)]">Hiring, or have something you want built? Send me a note.</p>
+      <nav className={styles.doors} aria-label="Portfolios">
+        <Link href="/dev" className={`${styles.door} ${styles.dev}`}>
+          <div className={styles.shot}>
+            <Image
+              src="/images/trueline/board.webp"
+              alt=""
+              width={1410}
+              height={600}
+              priority
+              sizes="(max-width: 700px) 100vw, 60vw"
+            />
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a href={`mailto:${links.email}`} className="btn btn-olive">Email me</a>
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">LinkedIn</a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">GitHub</a>
+          <div className={styles.label}>
+            <h2 className={`display ${styles.title}`}>Developer</h2>
+            <p className={styles.sub}>Business systems and full-stack builds.</p>
+            <span className={styles.pill}>View work</span>
           </div>
-        </div>
-      </section>
+        </Link>
+
+        {/* The design portfolio is static HTML in public/design, so it gets a plain link */}
+        <a href="/design" className={`${styles.door} ${styles.design}`}>
+          <Image
+            src="/images/shinsei_static_portrait.webp"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 700px) 100vw, 50vw"
+            className={styles.photo}
+          />
+          <div className={styles.label}>
+            <h2 className={`display ${styles.title}`}>Design</h2>
+            <p className={styles.sub}>Brand, campaign and web design.</p>
+            <span className={styles.pill}>View work</span>
+          </div>
+        </a>
+      </nav>
     </main>
   );
 }

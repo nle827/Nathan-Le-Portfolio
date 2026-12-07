@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order for pickup · Lantern House</title>
+<meta name="description" content="Order coffee, tea, pastries and small plates ahead and pick up at the counter.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lantern House">
+<meta property="og:title" content="Order for pickup · Lantern House">
+<meta property="og:description" content="Order coffee, tea, pastries and small plates ahead and pick up at the counter.">
+<meta property="og:image" content="https://nathan-le-portfolio-v2.vercel.app/images/web/og-cafe.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nathan-le-portfolio-v2.vercel.app/lantern/order">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120b08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b4402a'/%3E%3Cpath d='M9 19c0-6 3-9 7-9s7 3 7 9z' fill='%23ffe2b8'/%3E%3Cpath d='M16 3v7' stroke='%23ffe2b8' stroke-width='2'/%3E%3Ccircle cx='16' cy='22' r='2.5' fill='%23ffb35c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Caveat+Brush&family=DM+Mono:wght@400;500&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="/design/lantern/lantern.css?v=7">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <nav aria-label="Main">
+    <a href="/design/lantern/menu">Menu</a>
+    <a href="/design/lantern/visit">Visit</a>
+    <a href="/design/lantern/order" aria-current="page">Order</a>
+  </nav>
+  <a class="home" href="/design/lantern" aria-label="Lantern House, home"><svg class="ink" viewBox="36 -2 128 156" aria-hidden="true"><use href="/design/lantern/ink.svg#lamp" width="200" height="200"/></svg></a>
+  <a class="order" href="/design/lantern/order">Pickup<span class="cart-count"></span></a>
+</header>
+
+<main id="main">
+<section class="page-top">
+  <h1 class="page-word">Order ahead</h1>
+  <div class="page-facts cap">
+    <p>Pick what you want</p>
+    <p>Choose a time</p>
+    <p>We call your name<br>at the counter</p>
+    <p>Pay when<br>you pick up</p>
+  </div>
+</section>
+<section class="order-wrap">
+  <div>
+    <nav class="order-cats" data-cats aria-label="Menu sections"></nav>
+    <div data-order></div>
+  </div>
+  <aside class="cart" id="cart" aria-label="Your order">
+    <form id="order-form" style="display:grid;gap:16px">
+      <h2>Your order</h2>
+      <p class="cart-empty" id="cart-empty">nothing yet &mdash; tap add on anything you like</p>
+      <ul class="cart-lines" id="cart-lines"></ul>
+      <div class="cart-total"><span>Total</span><span id="cart-total">$0.00</span></div>
+      <label class="field cap">Name for the order<input id="name" autocomplete="given-name" placeholder="First name"></label>
+      <label class="field cap">Pickup time<select id="pickup"></select></label>
+      <button class="btn-lamp" id="place" type="submit" disabled>Place order</button>
+      <small>Lantern House is a concept: orders here are part of the demo and aren&rsquo;t sent anywhere.</small>
+    </form>
+  </aside>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">Lantern House</p>
+  <div class="foot-row cap">
+    <span>Echo Park<br>Los Angeles</span>
+    <span>Open from 7am<br>late Fri and Sat</span>
+    <span><a href="/design/lantern/menu">Menu</a><br><a href="/design/lantern/order">Pickup order</a></span>
+    <span><a href="/design/lantern/visit">Hours and directions</a><br>See you under the lamp</span>
+  </div>
+  <p class="concept">Lantern House is a concept caf&eacute; brand and website by <a href="/design/cafe">Nathan Le</a>. The address, menu, drawings and orders are part of the concept.</p>
+</footer>
+<script src="/design/lantern/lantern.js?v=3"></script>
+</body>
+</html>

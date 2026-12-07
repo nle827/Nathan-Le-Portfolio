@@ -6,7 +6,10 @@
     "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "design:images": "node tools/design/optimize-images.mjs",
+    "design:images:watch": "node tools/design/optimize-images.mjs --watch",
+    "design:capture:lantern": "node --experimental-websocket tools/design/capture-lantern.mjs shots"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

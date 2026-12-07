@@ -1,7 +1,7 @@
 export const links = {
   trueDemo: "https://trueline-iota.vercel.app",
   trueSource: "https://github.com/nle827/trueline",
-  creativePortfolio: "https://nathan-le-portfolio-v2.vercel.app",
+  creativePortfolio: "/design",
   linkedin: "https://www.linkedin.com/in/nathan-le-b56509322",
   github: "https://github.com/nle827",
   email: "nathanale27@gmail.com",
@@ -29,7 +29,7 @@ export const works: Work[] = [
     image: "/images/clippers_logo.webp",
     imageFit: "contain",
     gradient: ["#cfe0f5", "#f3f4f7", "#f5c9cf"],
-    href: "/projects/clippers",
+    href: "/dev/projects/clippers",
   },
   {
     title: "Homze and Trueline",
@@ -39,7 +39,7 @@ export const works: Work[] = [
     image: "/images/trueline/documents.webp",
     imageFit: "cover",
     gradient: ["#f4e7a1", "#f2b8c6", "#b9d3c4"],
-    href: "/projects/trueline",
+    href: "/dev/projects/trueline",
   },
   {
     title: "Danny Le Realty",
@@ -49,18 +49,18 @@ export const works: Work[] = [
     image: "/images/dlr_logo_clear.webp",
     imageFit: "contain",
     gradient: ["#0f1d33", "#2b4a7a", "#8fb3e6"],
-    href: "/projects/real_estate",
+    href: "/dev/projects/real_estate",
   },
   {
     title: "Design portfolio",
     kind: "Brand, campaign, photo and video",
     years: "2023 – 2026",
-    line: "Shinsei Line, Menacity Clothing and my photography live on my second site.",
+    line: "Shinsei Line, Menacity Clothing and my photography live in my design portfolio.",
     image: "/images/shinsei_static_portrait.webp",
     imageFit: "cover",
     imagePosition: "50% 0%",
     gradient: ["#e6efe9", "#b9d3c4", "#5f8f77"],
-    href: "https://nathan-le-portfolio-v2.vercel.app",
+    href: "/design",
     external: true,
   },
 ];

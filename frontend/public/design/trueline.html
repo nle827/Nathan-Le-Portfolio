@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Trueline · Nathan Le</title>
+<meta name="description" content="Contract Salesforce work for a home renovation company: four apps for estimating, signing, payments and customers folded into one CRM platform, plus Trueline, a public rebuild you can try.">
+<link rel="icon" href="/design/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan Le">
+<meta property="og:title" content="Trueline · Nathan Le">
+<meta property="og:description" content="Contract Salesforce work for a home renovation company: four apps for estimating, signing, payments and customers folded into one CRM platform, plus Trueline, a public rebuild you can try.">
+<meta property="og:image" content="https://nathan-le-portfolio-v2.vercel.app/images/web/og-trueline.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nathan-le-portfolio-v2.vercel.app/trueline">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/project.css?v=9">
+</head>
+<body style="--wash: #131416">
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a href="/design">Home</a>
+    <button type="button" data-open="about">About</button>
+  </nav>
+  <a class="wordmark" href="/design">NATHAN LE</a>
+  <div class="header-end"><button class="hire" type="button" data-open="contact"><span class="dot"></span>Hire me</button></div>
+</header>
+
+<main>
+<section class="p-hero">
+<div class="frame p-hero-frame" data-src="images/trueline/trueline-hero.jpg" data-parallax role="img" aria-label="Illustration of an estimate, an invoice and a paid receipt fanned out"><div class="plate fb-screen" style="background-position: 50% 20%"></div></div>
+<div class="p-hero-shade"></div>
+<div class="p-hero-text">
+<span class="label">Salesforce · Apex · Product design</span>
+<h1>Trueline<sup>2026</sup></h1>
+</div></section>
+<section class="meta">
+<div><span class="label">Client</span><strong>Home renovation company</strong></div>
+<div><span class="label">Role</span><strong>Salesforce developer, contract</strong></div>
+<div><span class="label">Dates</span><strong>Aug 2025 to Aug 2026</strong></div>
+<div><span class="label">Built with</span><strong>Apex, Flows, Lightning Web Components</strong></div>
+</section>
+<section class="lead"><p>A home renovation company ran every job across four apps. We folded them into one, inside the CRM it already used.</p></section>
+<section class="story">
+<div class="block">
+<span class="label">The situation</span>
+<p>Estimates came out of an external calculator built on messy, hard-to-change legacy code. Signing happened in one app, payments in another, and customer records in Salesforce. Taking a job from quote to payment meant moving through all four.</p>
+</div>
+<div class="block">
+<span class="label">What we built</span>
+<p>One platform inside Salesforce. An estimate is priced from the company's real product catalog, attached to the customer's profile, sent for signature through Dropbox Sign and paid in the same place. Sales reps quote from it, project managers run jobs from it and accounting bills from it.</p>
+</div>
+<div class="block">
+<span class="label">How I built it</span>
+<ul><li>Rebuilt the legacy calculator as modular Apex classes that price from real catalog items, starting with interior painting and flooring.</li><li>Automated the hand-offs with Flows, from customer profile to estimate, signature, invoice and payment.</li><li>Drew new wireframes and rebuilt the screens as Lightning Web Components.</li><li>Built estimate and invoice features: collapsible breakdowns, invoice to estimate reversion, balance display, PDF receipts and a client-facing activity log.</li><li>Built a project manager dashboard and worked on a margin calculator that compares forecast against actual cost.</li></ul>
+</div>
+</section>
+<section class="rebuild">
+<span class="label">Trueline, the public version</span>
+<p>Client work stays private, so I rebuilt the core idea from scratch as Trueline: a working demo for a made-up contractor, where one job moves from estimate to invoice to paid receipt. Try it, or read the code.</p>
+</section>
+<!-- Live demo (Vercel project "trueline") and public source -->
+<section class="p-links">
+<a class="hire" href="https://trueline-iota.vercel.app" target="_blank" rel="noopener"><span class="dot"></span>Open the live demo</a>
+<a class="btn-ghost" href="https://github.com/nle827/trueline" target="_blank" rel="noopener">View source</a>
+</section>
+<section class="gallery">
+<figure class="g-half"><div class="frame g-frame is-screen" data-src="images/trueline/trueline-02.jpg" role="img" aria-label="Trueline invoice on canary paper"><div class="plate fb-screen"></div></div><figcaption>Trueline, the canary invoice</figcaption></figure>
+<figure class="g-half"><div class="frame g-frame is-screen" data-src="images/trueline/trueline-03.jpg" role="img" aria-label="Trueline receipt on pink paper with a PAID stamp"><div class="plate fb-screen"></div></div><figcaption>Trueline, the paid receipt</figcaption></figure>
+</section>
+<p class="fine">Trueline is built from scratch with invented names, rates and numbers. It contains none of the client's code, data or branding.</p>
+<a class="next" href="menacity"><div class="frame next-frame" data-src="images/menacity/menacity-hero.jpg"><div class="plate fb-menacity"></div></div><div class="next-text"><span class="label">Next project</span><span class="next-title">Menacity<sup>2023</sup></span></div></a>
+</main>
+
+<footer class="site-footer">
+  <p class="big"><span class="for-hire">Hiring, or building something? Let's talk.</span><span class="for-client">Have a space with a soul? Let's give it a website to match.</span></p>
+  <div class="small">
+    <button class="hire" type="button" data-open="contact"><span class="dot"></span>Hire me</button>
+    <span>nathanale27@gmail.com</span>
+    <span>Los Angeles · © 2026</span>
+  </div>
+</footer>
+<script src="assets/site.js?v=9"></script>
+</body>
+</html>

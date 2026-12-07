@@ -57,7 +57,7 @@ export default function ProjectDetailsClient({
     <main className="pt-12">
       <section className="bg-white">
         <div className="max-w-[980px] mx-auto px-5 pt-14 pb-16 sm:pt-20">
-          <Link href="/#work" className="text-[15px] text-[var(--olive)] hover:underline">
+          <Link href="/dev#work" className="text-[15px] text-[var(--olive)] hover:underline">
             All work
           </Link>
           <h1 className="display mt-6 text-[48px] sm:text-[72px]">{title}</h1>

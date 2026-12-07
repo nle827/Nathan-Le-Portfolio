@@ -6,7 +6,7 @@ export default function NotFound() {
       <h1 className="text-4xl font-bold">404 - Page Not Found</h1>
       <p className="text-stone-600">The page you are looking for does not exist.</p>
       <Link href="/" className="text-[var(--olive-700)] underline underline-offset-4 hover:text-[var(--olive-600)]">
-        Back home
+        Back to the homepage
       </Link>
     </div>
   );

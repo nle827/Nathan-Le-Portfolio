@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const navLinks = [
-  { label: "Work", href: "/#work" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Work", href: "/dev#work" },
+  { label: "Skills", href: "/dev#skills" },
+  { label: "Contact", href: "/dev#contact" },
 ];
 
 const Header = () => {
@@ -11,7 +11,7 @@ const Header = () => {
     <header className="fixed top-0 left-0 w-full z-50 pointer-events-none">
       <div className="max-w-[1080px] mx-auto px-4 sm:px-5 h-16 flex items-center justify-between">
         <Link
-          href="/"
+          href="/dev"
           className="frost pointer-events-auto rounded-full px-4 py-2 text-[14px] font-semibold tracking-tight text-[var(--ink)]"
         >
           Nathan Le

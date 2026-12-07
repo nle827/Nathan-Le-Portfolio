@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Work } from "../data/projects";
 
+const isOffsite = (href: string) => /^https?:/.test(href);
+
 function gradientStyle(g: Work["gradient"]) {
   return {
     backgroundImage: `radial-gradient(at 20% 25%, ${g[0]} 0px, transparent 55%), radial-gradient(at 80% 20%, ${g[1]} 0px, transparent 55%), radial-gradient(at 50% 90%, ${g[2]} 0px, transparent 60%), linear-gradient(135deg, ${g[0]}, ${g[2]})`,
@@ -15,6 +17,14 @@ function RowLink({ work, children, onActivate }: { work: Work; children: React.R
   const cls =
     "group grid grid-cols-[auto_1fr] md:grid-cols-[1fr_auto] items-center gap-4 py-5 md:py-6 outline-none focus-visible:bg-[var(--olive-tint)]";
   const handlers = { onMouseEnter: onActivate, onFocus: onActivate };
+  // Off-site links open in a new tab; the design site is a static part of this site, so it gets a plain link
+  if (work.external && !isOffsite(work.href)) {
+    return (
+      <a href={work.href} className={cls} {...handlers}>
+        {children}
+      </a>
+    );
+  }
   return work.external ? (
     <a href={work.href} target="_blank" rel="noopener noreferrer" className={cls} {...handlers}>
       {children}
@@ -58,7 +68,7 @@ export default function WorkList({ works }: { works: Work[] }) {
                   } group-hover:text-[var(--olive)]`}
                 >
                   {w.title}
-                  {w.external && <span className="sr-only"> (opens in a new tab)</span>}
+                  {w.external && isOffsite(w.href) && <span className="sr-only"> (opens in a new tab)</span>}
                 </span>
                 <span className="block mt-1 text-[15px] text-[var(--ink-2)]">{w.kind}</span>
                 <span className="md:hidden block mt-1 text-[15px] text-[var(--ink-2)]">{w.line}</span>

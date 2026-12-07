@@ -6,7 +6,15 @@ My personal portfolio site, built and designed by me.
 
 ## What it is
 
-A one-page portfolio with a detail page for each project. It leads with Trueline, my public rebuild of the Salesforce system I worked on at Homze, then my experience and other builds (Talkify, a Yelp data pipeline, a Reddit search engine). Brand and photo work lives on my design portfolio.
+One site with two portfolios behind a front door:
+
+| Address | What's there |
+|---|---|
+| `/` | Front door: my name, one line, contact, and two doors |
+| `/dev` | Developer portfolio: Trueline, Homze, the Clippers and other builds |
+| `/design` | Design portfolio: Shinsei Line, Menacity, the Lantern cafe concept, photo and video |
+
+When I apply for a role, I send the link that fits: `/dev` for developer and IT roles, `/design` for creative ones.
 
 ## Stack
 
@@ -21,13 +29,35 @@ A one-page portfolio with a detail page for each project. It leads with Trueline
 ```
 frontend/
   src/app/
-    page.tsx              Home page (hero, about, work, impact, contact)
-    components/           Header, sections, project cards, contact form
-    projects/<name>/      One route per project detail page
-    data/                 Project and about content kept separate from layout
-    utils/animations.ts   Shared Framer Motion variants
-  public/                 Images and video used across the site
+    page.tsx              Front door (/)
+    home.module.css       Front door styles
+    layout.tsx            Root layout shared by every Next.js page
+    dev/
+      layout.tsx          Developer header, footer and page titles
+      page.tsx            Developer home (/dev)
+      projects/<name>/    One route per project (/dev/projects/<name>)
+    components/           Header, footer, project list, contact pieces
+    data/                 Project and skills content kept separate from layout
+    styles/globals.css    Colors, type, buttons, paper grain
+  public/
+    images/, videos/      Media for the front door and /dev
+    design/               The design portfolio, plain HTML/CSS/JS (/design)
+      assets/             Its styles and script
+      lantern/            The Lantern cafe concept site (/design/lantern)
+      images/web/, video/web/   Optimized media (originals stay local, see below)
+  tools/design/           Image and capture scripts for the design site
+  next.config.ts          Redirects and clean URLs for /design, old /projects links
 ```
+
+### Design site media
+
+Original photos and video exports stay on my computer and aren't committed. Drop an original into
+`frontend/public/design/images/<project>/` and run `npm run design:images` (from `frontend/`) to write
+the web versions into `images/web/`. Only `images/web/` and `video/web/` are committed.
+
+### Old links
+
+`/projects/<name>` redirects to `/dev/projects/<name>`, so links on older resumes keep working.
 
 Project content lives in `src/app/data/` so I can update copy without touching components.
 

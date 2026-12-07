@@ -16,7 +16,7 @@ const Footer = () => {
             <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink)]">GitHub</a>
           </li>
           <li>
-            <a href={links.creativePortfolio} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink)]">Design portfolio</a>
+            <a href={links.creativePortfolio} className="hover:text-[var(--ink)]">Design portfolio</a>
           </li>
         </ul>
       </div>

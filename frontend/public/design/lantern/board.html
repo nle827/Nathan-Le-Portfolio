@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern House · Design file</title>
+<meta name="description" content="The Lantern House design file: color, type, logo, illustrations, product art, components, every page and the print pieces.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Caveat+Brush&family=DM+Mono:wght@400;500&family=Reenie+Beanie&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="/design/lantern/lantern.css?v=7">
+<style>
+/* The canvas: a design-tool view of the system, frames laid out on a dot grid */
+body { background: #1b1b1c; color: #e8e8e8; font: 400 13px/1.45 "Inter", system-ui, sans-serif; overflow-x: auto; }
+.toolbar { position: sticky; top: 0; left: 0; z-index: 50; display: flex; align-items: center; gap: 18px; height: 44px; padding: 0 16px; background: #2a2a2b; border-bottom: 1px solid #3a3a3b; font-size: 12px; color: #bdbdbd; min-width: 100vw; }
+.toolbar strong { color: #fff; font-weight: 500; }
+.toolbar a { color: #bdbdbd; }
+.toolbar a:hover { color: #fff; }
+.toolbar .sep { flex: 1; }
+.canvas { width: 4320px; padding: 120px 140px 200px; background-image: radial-gradient(#2c2c2e 1px, transparent 1px); background-size: 24px 24px; display: flex; flex-direction: column; gap: 160px; }
+.row { display: flex; gap: 96px; align-items: flex-start; }
+.row-title { font: 500 15px/1 "Inter", sans-serif; color: #8f8f8f; margin-bottom: -120px; letter-spacing: .01em; }
+.frame-wrap { display: flex; flex-direction: column; gap: 10px; flex: none; }
+.frame-label { display: flex; justify-content: space-between; gap: 16px; font: 400 12px/1 "Inter", sans-serif; color: #9a9a9a; }
+.frame-label b { color: #d8d8d8; font-weight: 500; }
+.art-board { position: relative; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 20px 60px rgba(0, 0, 0, .35); }
+.note { position: absolute; z-index: 5; font: 500 11px/1.35 "Inter", sans-serif; color: #fff; background: #e0563b; padding: 6px 8px; border-radius: 2px; max-width: 230px; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
+.note::before { content: ""; position: absolute; left: -5px; top: 9px; border: 5px solid transparent; border-right-color: #e0563b; border-left: 0; }
+
+/* Shared board type */
+.k { font: 500 11px/1.3 var(--wide); letter-spacing: .06em; text-transform: uppercase; }
+.spec { font: 400 11px/1.5 var(--mono); opacity: .75; }
+
+/* 00 Cover */
+.cover { width: 1280px; height: 800px; background: var(--ember); color: var(--cream); padding: 48px; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.cover .refs p { font-size: 14px; line-height: 1.45; max-width: 34ch; color: #f7e3d6; }
+
+/* 01 Color */
+.colors { width: 1280px; height: 800px; background: #f7f3ec; color: #1c1210; padding: 40px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto 1fr 1fr; gap: 16px; }
+.colors h3 { grid-column: 1 / -1; }
+.sw { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 14px; }
+.sw .spec { opacity: .85; }
+
+/* 02 Type */
+.type { width: 1280px; height: 800px; background: var(--night); color: var(--cream); padding: 40px; display: grid; grid-template-rows: auto 1fr 1fr 1fr 1fr; gap: 10px; }
+.type .line { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* 03 Logo */
+.logo { width: 1280px; height: 800px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.logo > div { position: relative; display: grid; place-items: center; padding: 32px; }
+.logo .lock { font: 600 64px/.9 var(--wide); font-stretch: 125%; letter-spacing: -.03em; text-transform: uppercase; text-align: center; }
+.logo .k { position: absolute; left: 20px; top: 18px; }
+
+/* 04 Illustrations */
+.illos { width: 1760px; height: 800px; background: var(--paper); color: var(--ink); padding: 36px; display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: auto 1fr 1fr; gap: 12px 10px; }
+.illos h3 { grid-column: 1 / -1; display: flex; justify-content: space-between; }
+.illo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px dashed rgba(240, 228, 207, .2); }
+.illo svg { width: 128px; height: 128px; }
+
+/* 05 Product art */
+.prod { width: 1760px; height: 800px; background: var(--ember); color: var(--cream); padding: 36px; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: auto 1fr; gap: 14px; }
+.prod h3 { grid-column: 1 / -1; display: flex; justify-content: space-between; }
+.prod .product { gap: 8px; }
+
+/* 06 Components */
+.comps { width: 1280px; height: 800px; background: #0c0807; color: var(--cream); padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; align-content: start; }
+.comps h3 { grid-column: 1 / -1; }
+.comps .slot { display: grid; gap: 10px; align-content: start; }
+.comps .slot > .k { color: var(--dim); }
+.comps .bar { position: static; }
+.comps .paper-slot { background: var(--paper); color: var(--ink); padding: 16px; }
+
+/* 07 / 08 Pages: the live site, scaled */
+.page-frame { overflow: hidden; background: var(--night); }
+.page-frame iframe { border: 0; display: block; transform-origin: 0 0; pointer-events: none; }
+
+/* 09 Print and packaging */
+.print { width: 1760px; height: 1100px; background: radial-gradient(42% 55% at 68% 44%, rgba(255, 179, 92, .42), rgba(255, 140, 70, .1) 60%, transparent 80%), #1f1410; display: grid; grid-template-columns: 560px 1fr 1fr; gap: 48px; align-items: center; padding: 56px; color: var(--ink); }
+.poster-a3 { width: 560px; height: 792px; background: var(--paper); color: var(--ink); padding: 34px 36px; box-shadow: 0 30px 60px rgba(0, 0, 0, .45); display: grid; align-content: start; gap: 14px; position: relative; overflow: hidden; }
+.poster-a3 .brush { font-size: 74px; text-align: center; line-height: .8; }
+.poster-a3 .leaders { font-size: 10.5px; }
+.mock { display: grid; justify-items: center; gap: 16px; }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>
+
+<div class="toolbar">
+  <strong>Lantern House</strong><span>/</span><span>Design file</span><span>v2 &middot; October 2026</span>
+  <span class="sep"></span>
+  <a href="#foundations">Foundations</a><a href="#assets">Assets</a><a href="#pages">Pages</a><a href="#print">Print</a>
+  <a href="/design/lantern">Open the live site &rarr;</a>
+</div>
+
+<main class="canvas">
+
+<!-- ===================== Foundations ===================== -->
+<p class="row-title" id="foundations">Foundations</p>
+<div class="row">
+  <div class="frame-wrap">
+    <div class="frame-label"><b>00 Cover</b><span>1280 &times; 800</span></div>
+    <div class="art-board cover" id="f-cover">
+      <div style="display:flex;justify-content:space-between" class="k"><span>Lantern House</span><span>Design file v2</span><span>Concept caf&eacute; &middot; Echo Park, LA</span></div>
+      <div>
+        <p class="k" style="margin-bottom:14px">Three references, one system</p>
+        <p style="font:600 112px/.86 var(--wide);font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase">Lantern<br>House</p>
+      </div>
+      <div class="refs">
+        <div><p class="k" style="margin-bottom:8px">01 &middot; The wordmark</p><p>An oversized wide grotesk set edge to edge over the room, a thin nav strip, and a row of small facts in capitals.</p></div>
+        <div><p class="k" style="margin-bottom:8px">02 &middot; The board</p><p>A hand-drawn menu: one color of chalk on an oxblood board, brush lettering, mono prices with dot leaders and scribbled notes.</p></div>
+        <div><p class="k" style="margin-bottom:8px">03 &middot; The night</p><p>Moody art direction: ember and oxblood blocks, split panels and a product grid where every item is spotlit on a dark table.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label"><b>01 Color</b><span>1280 &times; 800</span></div>
+    <div class="art-board colors" id="f-color">
+      <h3 class="k">Color &middot; taken from the room at night</h3>
+      <div class="sw" style="background:#120b08;color:#f6eee2"><span class="k">Night</span><span class="spec">#120B08 &middot; ground</span></div>
+      <div class="sw" style="background:#5e1a10;color:#f6eee2"><span class="k">Oxblood</span><span class="spec">#5E1A10 &middot; table, shadow</span></div>
+      <div class="sw" style="background:#b4402a;color:#f6eee2"><span class="k">Ember</span><span class="spec">#B4402A &middot; menu block, wordmark</span></div>
+      <div class="sw" style="background:#ffb35c;color:#120b08"><span class="k">Lamp</span><span class="spec">#FFB35C &middot; light, actions</span></div>
+      <div class="sw" style="background:#ffe2b8;color:#120b08"><span class="k">Glow</span><span class="spec">#FFE2B8 &middot; highlights</span></div>
+      <div class="sw" style="background:#4a160d;color:#f0e4cf"><span class="k">Board</span><span class="spec">#4A160D &middot; the menu board</span></div>
+      <div class="sw" style="background:#f0e4cf;color:#4a160d"><span class="k">Chalk</span><span class="spec">#F0E4CF &middot; drawn on the board</span></div>
+      <div class="sw" style="background:#f6eee2;color:#120b08;box-shadow:inset 0 0 0 1px #0001"><span class="k">Cream</span><span class="spec">#F6EEE2 &middot; type on dark</span></div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label"><b>02 Type</b><span>1280 &times; 800</span></div>
+    <div class="art-board type" id="f-type">
+      <h3 class="k" style="color:var(--dim)">Type &middot; four voices</h3>
+      <div class="line"><div><p class="k">Archivo Expanded 600</p><p class="spec">Wordmark, page titles<br>width 125, tracking -3%</p></div><p style="font:600 88px/.9 var(--wide);font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase">Lantern</p></div>
+      <div class="line"><div><p class="k">Archivo 500 caps</p><p class="spec">Facts, labels, buttons<br>11px, tracking +6%</p></div><p class="cap" style="font-size:16px">Open from 7am &middot; Small plates after five &middot; Echo Park</p></div>
+      <div class="line"><div><p class="k">Caveat Brush</p><p class="spec">The board&rsquo;s headings<br>always in ink</p></div><p style="font:400 84px/.9 var(--brush);color:var(--ink)">Drawn this morning</p></div>
+      <div class="line"><div><p class="k">DM Mono + Reenie Beanie</p><p class="spec">Prices with dot leaders,<br>notes in the margin</p></div><div style="display:grid;gap:8px"><ul class="leaders" style="max-width:420px;font-size:15px"><li><span>Lantern latte</span><span class="dots"></span><span>6.25</span></li></ul><p class="scrawl" style="color:var(--ink);opacity:.85;font-size:30px">pastries go till they run out</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Assets ===================== -->
+<p class="row-title" id="assets">Assets</p>
+<div class="row">
+  <div class="frame-wrap">
+    <div class="frame-label"><b>03 Logo</b><span>1280 &times; 800</span></div>
+    <div class="art-board logo" id="f-logo">
+      <div style="background:var(--cream);color:var(--night)"><span class="k">Primary &middot; on cream</span><p class="lock">Lantern<br>House</p></div>
+      <div style="background:var(--ember);color:var(--cream)"><span class="k">On ember</span><p class="lock">Lantern<br>House</p></div>
+      <div style="background:var(--paper);color:var(--ink)"><span class="k">The board lockup</span><div style="display:grid;justify-items:center;gap:0"><svg class="ink" viewBox="0 0 200 200" style="width:110px;height:110px"><use href="/design/lantern/ink.svg#lamp"/></svg><p style="font:400 78px/.8 var(--brush)">Lantern House</p></div></div>
+      <div style="background:var(--night);color:var(--glow)"><span class="k">Mark and favicon</span><div style="display:flex;gap:40px;align-items:center"><svg class="ink" viewBox="0 0 200 200" style="width:150px;height:150px;filter:url(#ink) drop-shadow(0 0 18px rgba(255,190,110,.7))"><use href="/design/lantern/ink.svg#lamp"/></svg><svg viewBox="0 0 32 32" style="width:72px;height:72px"><rect width="32" height="32" fill="#b4402a"/><path d="M9 19c0-6 3-9 7-9s7 3 7 9z" fill="#ffe2b8"/><path d="M16 3v7" stroke="#ffe2b8" stroke-width="2"/><circle cx="16" cy="22" r="2.5" fill="#ffb35c"/></svg></div></div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label"><b>04 Illustrations</b><span>1760 &times; 800</span></div>
+    <div class="art-board illos" id="f-illos" data-illos>
+      <h3 class="k"><span>Ink set &middot; one pen, one color, wobbled so it reads hand-drawn</span><span>ink.svg &middot; 18 symbols</span></h3>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="frame-wrap">
+    <div class="frame-label"><b>05 Product art</b><span>1760 &times; 800</span></div>
+    <div class="art-board prod" id="f-prod" data-prod>
+      <h3 class="k"><span>Product art &middot; each item drawn, then lit like a still life on a dark table</span><span>3 table tones</span></h3>
+      <span class="note" style="left:330px;top:150px">Spotlight 55 &times; 42% at 50 / 38, falls off to the wall</span>
+      <span class="note" style="left:330px;top:470px">Table edge at 66%. Contact shadow under every object</span>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label"><b>06 Components</b><span>1280 &times; 800</span></div>
+    <div class="art-board comps" id="f-comps">
+      <h3 class="k" style="color:var(--dim)">Components</h3>
+      <div class="slot" style="grid-column:1/-1"><span class="k">Nav strip</span>
+        <header class="bar is-solid"><nav><a href="#">Menu</a><a href="#">Visit</a><a href="#">Order</a></nav><a class="home" href="#" aria-label="Lantern House, home"><svg class="ink" viewBox="36 -2 128 156" aria-hidden="true"><use href="/design/lantern/ink.svg#lamp" width="200" height="200"/></svg></a><a class="order" href="#">Pickup (2)</a></header>
+      </div>
+      <div class="slot"><span class="k">Buttons</span><div style="display:flex;gap:12px;align-items:center"><a class="btn-lamp" href="#">Order for pickup</a><a class="btn-line" href="#">Directions and details</a></div></div>
+      <div class="slot"><span class="k">Facts row</span><div class="facts" style="margin:0;grid-template-columns:repeat(3,1fr)"><p class="cap">A menu drawn<br>by hand</p><p class="cap status is-open"><span class="bulb"></span>Open now<br>until 9pm</p><p class="cap">Small plates<br>after five</p></div></div>
+      <div class="slot"><span class="k">Board row</span><div class="paper-slot"><ul class="leaders"><li><span>Butter croissant</span><span class="dots"></span><span>4.25</span></li><li><span class="d">Laminated over three days.</span></li><li><span>Lantern latte &#9733;</span><span class="dots"></span><span>6.25</span></li></ul></div></div>
+      <div class="slot"><span class="k">Tabs</span><div class="paper-slot" style="display:flex;gap:6px"><span class="tab" aria-pressed="true">Everything</span><span class="tab">Coffee</span><span class="tab">Tea</span><span class="tab">Bakery</span></div></div>
+      <div class="slot" data-comp-product><span class="k">Product card</span></div>
+      <div class="slot"><span class="k">Cart line and total</span><div class="paper-slot"><ul class="cart-lines"><li><span>Lantern latte</span><span class="qty"><button type="button">&minus;</button><span>1</span><button type="button">+</button></span><span>$6.25</span></li></ul><div class="cart-total" style="margin-top:10px"><span>Total</span><span>$6.25</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Pages ===================== -->
+<p class="row-title" id="pages">Pages &middot; desktop 1440, embedded live</p>
+<div class="row" data-pages="1440" data-scale=".3">
+  <div class="frame-wrap"><div class="frame-label"><b>07 Home</b><span>1440</span></div><div class="art-board page-frame" data-src="/design/lantern"></div></div>
+  <div class="frame-wrap"><div class="frame-label"><b>08 Menu</b><span>1440</span></div><div class="art-board page-frame" data-src="/design/lantern/menu"></div></div>
+  <div class="frame-wrap"><div class="frame-label"><b>09 Order</b><span>1440</span></div><div class="art-board page-frame" data-src="/design/lantern/order"></div></div>
+  <div class="frame-wrap"><div class="frame-label"><b>10 Visit</b><span>1440</span></div><div class="art-board page-frame" data-src="/design/lantern/visit"></div></div>
+</div>
+
+<p class="row-title">Pages &middot; mobile 390</p>
+<div class="row" data-pages="390" data-scale=".5">
+  <div class="frame-wrap"><div class="frame-label"><b>11 Home</b><span>390</span></div><div class="art-board page-frame" data-src="/design/lantern" data-max="2600"></div></div>
+  <div class="frame-wrap"><div class="frame-label"><b>12 Menu</b><span>390</span></div><div class="art-board page-frame" data-src="/design/lantern/menu" data-max="2600"></div></div>
+  <div class="frame-wrap"><div class="frame-label"><b>13 Order</b><span>390</span></div><div class="art-board page-frame" data-src="/design/lantern/order" data-max="2600"></div></div>
+  <div class="frame-wrap"><div class="frame-label"><b>14 Visit</b><span>390</span></div><div class="art-board page-frame" data-src="/design/lantern/visit" data-max="2600"></div></div>
+</div>
+
+<!-- ===================== Print ===================== -->
+<p class="row-title" id="print">Print and packaging</p>
+<div class="row">
+  <div class="frame-wrap">
+    <div class="frame-label"><b>15 Print and packaging</b><span>1760 &times; 1100</span></div>
+    <div class="art-board print" id="f-print">
+      <div class="poster-a3" id="f-poster">
+        <svg class="ink" viewBox="0 0 200 200" style="width:80px;height:80px;justify-self:center"><use href="/design/lantern/ink.svg#lamp"/></svg>
+        <p class="brush">Lantern House</p>
+        <p class="leaders" style="text-align:center">Caf&eacute; and small plates &middot; Echo Park, LA</p>
+        <div data-poster-mini style="display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin-top:8px"></div>
+        <p class="scrawl" style="font-size:20px;margin-top:6px">we draw the board every morning before the doors open</p>
+      </div>
+      <div class="mock" id="f-cup">
+        <svg viewBox="0 0 320 440" width="320" height="440" aria-label="Lantern House paper cup">
+          <defs><linearGradient id="cupShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><clipPath id="cupClip"><path d="M58 92 L262 92 L232 420 L88 420 Z"/></clipPath></defs>
+          <ellipse cx="160" cy="426" rx="92" ry="10" fill="#000" opacity=".18"/>
+          <path d="M58 92 L262 92 L232 420 L88 420 Z" fill="#1d100b"/>
+          <g clip-path="url(#cupClip)">
+            <rect x="40" y="190" width="240" height="140" fill="#b4402a"/>
+            <text x="160" y="250" text-anchor="middle" font-family="Archivo" font-stretch="125%" font-weight="600" font-size="30" letter-spacing="-1" fill="#f6eee2">LANTERN</text>
+            <text x="160" y="284" text-anchor="middle" font-family="Archivo" font-stretch="125%" font-weight="600" font-size="30" letter-spacing="-1" fill="#f6eee2">HOUSE</text>
+            <text x="160" y="312" text-anchor="middle" font-family="DM Mono" font-size="10" letter-spacing="1" fill="#ffe2b8">ECHO PARK · LOS ANGELES</text>
+            <rect x="0" y="0" width="320" height="440" fill="url(#cupShade)"/>
+          </g>
+          <svg x="122" y="112" width="76" height="76" viewBox="0 0 200 200" style="color:#f0e4cf" class="ink"><use href="/design/lantern/ink.svg#lamp"/></svg>
+          <path d="M46 80 Q160 64 274 80 L270 98 Q160 84 50 98 Z" fill="#2a1a12"/>
+          <path d="M60 64 Q160 46 260 64 L274 80 Q160 64 46 80 Z" fill="#3a2418"/>
+        </svg>
+        <p class="k" style="color:var(--muted)">Cup &middot; 12oz, ember band</p>
+      </div>
+      <div class="mock" id="f-bag">
+        <svg viewBox="0 0 340 440" width="340" height="440" aria-label="Lantern House pastry bag">
+          <defs><linearGradient id="bagShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".15"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+          <ellipse cx="170" cy="428" rx="130" ry="10" fill="#000" opacity=".18"/>
+          <path d="M44 60 L296 60 L300 420 L40 420 Z" fill="#2a1610"/>
+          <path d="M44 60 L296 60 L294 112 L46 112 Z" fill="#22120d"/>
+          <path d="M46 112 L294 112" stroke="#4a2a1c" stroke-width="2"/>
+          <path d="M60 60 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8" fill="#2a1610" stroke="#4a2a1c" stroke-width="1"/>
+          <svg x="105" y="150" width="130" height="130" viewBox="0 0 200 200" style="color:#f0e4cf" class="ink"><use href="/design/lantern/ink.svg#croissant"/></svg>
+          <text x="170" y="320" text-anchor="middle" font-family="Caveat Brush" font-size="46" fill="#f0e4cf">Lantern House</text>
+          <text x="170" y="348" text-anchor="middle" font-family="DM Mono" font-size="11" letter-spacing="1.5" fill="#ffb35c">BAKED HERE EVERY MORNING</text>
+          <rect x="40" y="60" width="260" height="360" fill="url(#bagShade)"/>
+        </svg>
+        <p class="k" style="color:var(--muted)">Pastry bag &middot; dark kraft, chalk stamp</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</main>
+
+<script src="/design/lantern/lantern.js?v=3"></script>
+<script>
+(function () {
+  var L = window.LANTERN;
+  // 04 Illustrations
+  var illos = document.querySelector('[data-illos]');
+  ['lamp', 'glass', 'cup', 'espresso', 'pourover', 'iced', 'teapot', 'bowl', 'mug', 'croissant', 'bun', 'knot', 'cookie', 'onigiri', 'toast', 'tin', 'jar', 'star'].forEach(function (n) {
+    illos.insertAdjacentHTML('beforeend', '<div class="illo">' + L.ink(n) + '<span class="spec">#' + n + '</span></div>');
+  });
+  // 05 Product art: a spread of items across the three tones
+  var all = [].concat.apply([], L.MENU.map(function (s) { return s.items; }));
+  var prod = document.querySelector('[data-prod]');
+  ['lantern-latte', 'pour-over', 'jasmine', 'morning-bun', 'cardamom', 'tinned-fish'].forEach(function (id) {
+    var it = all.filter(function (x) { return x.id === id; })[0];
+    prod.insertAdjacentHTML('beforeend', '<div class="product">' + L.art(it) + '<span class="row"><span class="name">' + it.n + '</span><span class="price">$' + it.p.toFixed(2) + '</span></span><span class="spec">tone: ' + (it.tone || 'ember') + ' &middot; #' + it.art + '</span></div>');
+  });
+  var card = all.filter(function (x) { return x.id === 'croissant'; })[0];
+  document.querySelector('[data-comp-product]').insertAdjacentHTML('beforeend', '<div class="product" style="width:220px">' + L.art(card) + '<span class="row"><span class="name">' + card.n + '</span><span class="price">$4.25</span></span><button class="add" type="button" style="align-self:start">Add</button></div>');
+  // 15 Poster: the board, set for print
+  var mini = document.querySelector('[data-poster-mini]');
+  L.MENU.slice(0, 4).forEach(function (s) {
+    mini.insertAdjacentHTML('beforeend', '<div><p style="font:400 34px/.9 var(--brush)">' + s.name + '</p><ul class="leaders">' + s.items.slice(0, 4).map(function (it) {
+      return '<li><span>' + it.n + '</span><span class="dots"></span><span>' + it.p.toFixed(2).replace(/\.00$/, '') + '</span></li>';
+    }).join('') + '</ul></div>');
+  });
+  // 07-14 Pages: embed the live site, scaled, and size each frame to the page
+  document.querySelectorAll('[data-pages]').forEach(function (row) {
+    var w = Number(row.dataset.pages), k = Number(row.dataset.scale);
+    row.querySelectorAll('.page-frame').forEach(function (box) {
+      var f = document.createElement('iframe');
+      f.src = box.dataset.src; f.width = w; f.height = 900; f.loading = 'eager'; f.title = box.dataset.src; f.tabIndex = -1;
+      f.style.transform = 'scale(' + k + ')';
+      box.style.width = (w * k) + 'px'; box.style.height = (900 * k) + 'px';
+      box.appendChild(f);
+      f.addEventListener('load', function () {
+        // Inside a frame 100svh is the frame itself, so pin the hero to a real screen height first
+        var st = f.contentDocument.createElement('style');
+        st.textContent = '.hero{min-height:' + (w < 600 ? 760 : 900) + 'px !important}';
+        f.contentDocument.head.appendChild(st);
+        function size() {
+          var h = f.contentDocument.documentElement.scrollHeight;
+          if (box.dataset.max) h = Math.min(h, Number(box.dataset.max));
+          f.height = h; box.style.height = (h * k) + 'px';
+        }
+        size(); setTimeout(size, 1500);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

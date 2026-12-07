@@ -41,3 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 .env.local
+# Design site: original photos and video exports stay local; only the optimized web files are committed
+/public/design/images/*
+!/public/design/images/web/
+!/public/design/images/README.txt
+/public/design/video/*
+!/public/design/video/web/

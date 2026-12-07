@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lantern House · Coffee, tea and small plates</title>
+<meta name="description" content="A café made of tile, glass block and one warm lamp. Coffee, tea and pastries all day, small plates after five. Echo Park, Los Angeles.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lantern House">
+<meta property="og:title" content="Lantern House · Coffee, tea and small plates">
+<meta property="og:description" content="A café made of tile, glass block and one warm lamp. Coffee, tea and pastries all day, small plates after five. Echo Park, Los Angeles.">
+<meta property="og:image" content="https://nathan-le-portfolio-v2.vercel.app/images/web/og-cafe.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nathan-le-portfolio-v2.vercel.app/lantern">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120b08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b4402a'/%3E%3Cpath d='M9 19c0-6 3-9 7-9s7 3 7 9z' fill='%23ffe2b8'/%3E%3Cpath d='M16 3v7' stroke='%23ffe2b8' stroke-width='2'/%3E%3Ccircle cx='16' cy='22' r='2.5' fill='%23ffb35c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Caveat+Brush&family=DM+Mono:wght@400;500&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="/design/lantern/lantern.css?v=7">
+</head>
+<body class="is-home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <nav aria-label="Main">
+    <a href="/design/lantern/menu">Menu</a>
+    <a href="/design/lantern/visit">Visit</a>
+    <a href="/design/lantern/order">Order</a>
+  </nav>
+  <a class="home" href="/design/lantern" aria-label="Lantern House, home"><svg class="ink" viewBox="36 -2 128 156" aria-hidden="true"><use href="/design/lantern/ink.svg#lamp" width="200" height="200"/></svg></a>
+  <a class="order" href="/design/lantern/order">Pickup<span class="cart-count"></span></a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wall" aria-hidden="true"><div class="lamp"></div><div class="blocks"></div></div>
+  <span></span>
+  <div>
+    <h1 class="wordmark">Lantern House</h1>
+    <div class="facts">
+      <p class="cap">A menu drawn by hand<br>every morning</p>
+      <p class="cap">Single origin coffee<br>and loose leaf tea</p>
+      <p class="cap status" data-status></p>
+      <p class="cap">Small plates<br>after five</p>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <p>A caf&eacute; made of tile, glass block and one warm lamp. Echo Park, Los Angeles.</p>
+    <a class="link" href="/design/lantern/menu">See the menu</a>
+  </div>
+</section>
+
+<section class="split" aria-labelledby="room-h">
+  <div class="scene" role="img" aria-label="Drawing: the pendant lamp glowing over a latte on the counter">
+    <svg class="ink glass-ink" viewBox="0 0 200 200" aria-hidden="true"><use href="/design/lantern/ink.svg#glass"/></svg>
+    <svg class="ink lamp-ink" viewBox="0 0 200 200" aria-hidden="true"><use href="/design/lantern/ink.svg#lamp"/></svg>
+    <svg class="ink cup-ink" viewBox="0 0 200 200" aria-hidden="true"><use href="/design/lantern/ink.svg#cup"/></svg>
+    <span class="tag cap">The counter, 9pm</span>
+  </div>
+  <div class="panel-dark">
+    <span class="cap" style="color:var(--lamp)">The room</span>
+    <h2 id="room-h">One lamp sets the room</h2>
+    <p>A tungsten pendant hangs over a tiled counter. Behind it, a wall of glass block faces the street and glows from the inside out. Everything here, from the cups to this page, takes its color from that lamp.</p>
+    <a class="btn-line" href="/design/lantern/order">Order for pickup</a>
+  </div>
+</section>
+
+<section class="menu-no" aria-labelledby="menu-h">
+  <div class="menu-no-head">
+    <h2 id="menu-h">Menu &#8470; 01</h2>
+    <p class="cap">The board changes with the season and with whatever came out of the oven. Four things we&rsquo;d order tonight.</p>
+  </div>
+  <div class="grid-labels cap" aria-hidden="true"><span>Coffee</span><span>Tea</span><span>Bakery</span><a href="/design/lantern/menu">After five &middot; All</a></div>
+  <div class="products" data-products></div>
+</section>
+
+<section class="paper board-home" aria-labelledby="board-h">
+  <div class="left">
+    <span class="cap">Today&rsquo;s board</span>
+    <h2 class="brush" id="board-h">Drawn this morning</h2>
+    <ul class="leaders" data-today></ul>
+    <a class="link" href="/design/lantern/menu" style="align-self:start">The full board</a>
+  </div>
+  <div class="right" aria-hidden="true">
+    <div class="snap scene"><svg class="ink lamp-ink" viewBox="0 0 200 200" aria-hidden="true"><use href="/design/lantern/ink.svg#lamp"/></svg><svg class="ink cup-ink" viewBox="0 0 200 200" aria-hidden="true"><use href="/design/lantern/ink.svg#espresso"/></svg></div>
+    <svg class="ink jug" viewBox="0 0 200 200" aria-hidden="true"><use href="/design/lantern/ink.svg#teapot"/></svg>
+    <p class="scrawl notes">pastries go till they run out &mdash; small plates from five &mdash; ask us what the pour-over is today &mdash; the wall is brightest after dark</p>
+  </div>
+</section>
+
+<section class="visit-block" aria-labelledby="visit-h">
+  <div class="scene" role="img" aria-label="Drawing: the glass block wall glowing">
+    <svg class="ink cup-ink" viewBox="0 0 200 200" aria-hidden="true"><use href="/design/lantern/ink.svg#glass"/></svg>
+    <span class="tag cap">The wall, from the street</span>
+  </div>
+  <div class="panel-dark">
+    <h2 id="visit-h">Hours</h2>
+    <ul class="leaders hours" data-hours></ul>
+    <a class="btn-line" href="/design/lantern/visit">Directions and details</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">Lantern House</p>
+  <div class="foot-row cap">
+    <span>Echo Park<br>Los Angeles</span>
+    <span>Open from 7am<br>late Fri and Sat</span>
+    <span><a href="/design/lantern/menu">Menu</a><br><a href="/design/lantern/order">Pickup order</a></span>
+    <span><a href="/design/lantern/visit">Hours and directions</a><br>See you under the lamp</span>
+  </div>
+  <p class="concept">Lantern House is a concept caf&eacute; brand and website by <a href="/design/cafe">Nathan Le</a>. The address, menu, drawings and orders are part of the concept.</p>
+</footer>
+<script src="/design/lantern/lantern.js?v=3"></script>
+</body>
+</html>
