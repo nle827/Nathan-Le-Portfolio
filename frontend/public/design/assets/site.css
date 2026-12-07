@@ -213,9 +213,9 @@ form.inquiry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
   .wordmark { font-size: 12px; letter-spacing: 0.24em; padding-left: 0.24em; }
   .hire { padding: 0 14px; }
   .intro { grid-template-columns: 1fr; }
-  /* Phones: a taller frame so the photo shows the face, camera and shirt, not just the top of the head */
-  .intro .frame { min-height: 0; aspect-ratio: 4 / 5; }
-  .intro .plate { background-position: 50% 30%; }
+  /* Phones: a little taller than before, framed on the face and camera rather than the top of the head */
+  .intro .frame { min-height: 320px; }
+  .intro .plate { background-position: 50% 25%; }
   .intro-body, .contact { padding: 32px 22px 26px; }
   .contact { grid-template-columns: 1fr; gap: 24px; }
   form.inquiry { grid-template-columns: 1fr; }
