@@ -17,11 +17,10 @@ export default function HomePage() {
       <div className={`${styles.tint} ${styles.tintDesign}`} aria-hidden="true">
         <Image src="/images/home/nathan-design-bust.webp" alt="" width={1525} height={1500} priority sizes="(max-width: 700px) 120vw, 60vw" className={styles.portrait} />
       </div>
-      <div className={styles.divider} aria-hidden="true" />
 
       <header className={styles.bar}>
         <span className={`${styles.glass} ${styles.name}`}>Nathan Le</span>
-        <p className={styles.line}>I build the systems businesses run on and the brands people remember.</p>
+        <p className={styles.line}>Half engineer. Half art director.</p>
         <a href={`mailto:${links.email}`} className={`${styles.glass} ${styles.contact}`}>
           Contact
         </a>

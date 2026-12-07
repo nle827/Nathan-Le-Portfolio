@@ -1,5 +1,6 @@
 .stage {
   --split: 50%;
+  --blend: 9%;
   --dev-bg: #0b1f18;
   --dev-glow: #1f4d3a;
   --design-bg: #1e0e0a;
@@ -18,7 +19,6 @@
 .tint {
   position: absolute;
   inset: 0;
-  z-index: -1;
   transition: filter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 /* Hovering a side lights it up and lets the other side fall back into shadow */
@@ -40,13 +40,17 @@
 .stage:has(.doorDesign:focus-visible) .doorDev {
   opacity: 0.4;
 }
+/* The design layer sits underneath at full width; the developer layer on top fades out across the middle,
+   so the two colours blend into each other instead of meeting at a hard edge */
 .tintDev {
+  z-index: 0;
   background: radial-gradient(70% 60% at 30% 55%, var(--dev-glow), transparent 70%), var(--dev-bg);
-  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(var(--split) - var(--blend)), transparent calc(var(--split) + var(--blend)));
+  mask-image: linear-gradient(to right, #000 calc(var(--split) - var(--blend)), transparent calc(var(--split) + var(--blend)));
 }
 .tintDesign {
+  z-index: -1;
   background: radial-gradient(70% 60% at 70% 55%, var(--design-glow), transparent 70%), var(--design-bg);
-  clip-path: inset(0 0 0 var(--split));
 }
 /* Same position in both halves, so the two copies line up into one person */
 .portrait {
@@ -61,16 +65,6 @@
   pointer-events: none;
 }
 
-/* The fixed line between the halves */
-.divider {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--split);
-  width: 1px;
-  background: rgba(255, 255, 255, 0.35);
-  pointer-events: none;
-}
 
 /* ---------- Frosted glass ---------- */
 .glass {
@@ -99,7 +93,9 @@
   transform: translateX(-50%);
   white-space: nowrap;
   text-align: center;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 1.35;
   color: #fff;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
